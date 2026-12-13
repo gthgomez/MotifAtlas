@@ -1,0 +1,22 @@
+; Motif Atlas adaptive audio demonstration for Godot 4.6.
+config_version=5
+
+[application]
+config/name="Echo Crossing"
+run/main_scene="res://Main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+run/max_fps=60
+
+[audio]
+driver/mix_rate=44100
+
+[display]
+window/size/viewport_width=1040
+window/size/viewport_height=660
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.9647, 0.9686, 0.949, 1)

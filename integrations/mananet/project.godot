@@ -1,0 +1,19 @@
+; Motif Atlas · isolated effect audition
+config_version=5
+
+[application]
+config/name="Motif Atlas · ManaNet effects"
+run/main_scene="res://Soundboard.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[display]
+window/size/viewport_width=900
+window/size/viewport_height=610
+window/size/window_width_override=900
+window/size/window_height_override=610
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.0588, 0.1255, 0.1333, 1)

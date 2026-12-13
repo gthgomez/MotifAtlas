@@ -1,0 +1,32 @@
+Motif Atlas 2.0 · Windows x64
+
+Open Motif Atlas.cmd. Your browser opens the studio at http://127.0.0.1:46127/
+Use the same browser and profile each time to see the same library.
+
+Choose the folder at the top to name a game or create a project. Choose a
+starting point, press Generate music, then press Play or Space. Select a note
+to edit it. Compare two takes, then save your favorite. Sound FX lets you
+layer and vary a sound. In Editor, drag on the source waveform to trim it.
+See Studio guide.txt for theme editing, permissions and export instructions.
+
+Use Library > Back up project regularly. Clearing site data, changing browser,
+or losing the computer can lose your work. A backup includes imported
+recordings. Keep those files private until rights have been checked. To
+restore one, choose the top folder > Restore a copy.
+
+Game with stems in Playtest builds a browser game and a matching ZIP. Extract
+the entire archive before opening project.godot. The browser and Roblox
+folders include instructions. Inspect rights and similarity before use.
+Nothing is uploaded by the studio.
+
+A verified local Node runtime serves only the studio assets on loopback.
+No network installation or account is needed. The server exits after 20
+minutes without an active tab. Relaunch if a computer has slept.
+From PowerShell, & '.\Motif Atlas.cmd' --check verifies package file integrity.
+Use --no-open to start without a browser, or --stop to stop the matching
+local server after saving and closing your tabs. Do not run two builds on
+the same port. Check third-party notices in notices/.
+
+To move computers, back up first and extract the full ZIP on the new PC.
+Restore the backup from the project menu. Removing the program folder leaves
+browser data intact. Windows installation adds no service or startup task.
