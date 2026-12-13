@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file:; connect-src 'none'">
+<title>Glasswater · Listening room</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:#15302f;font:16px/1.45 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:clamp(15px,4vw,48px)}section{border:1px solid #d4e2dd;background:white;padding:22px;border-radius:18px;margin:16px 0}
+header,.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}
+h1{font-size:clamp(26px,5vw,40px);letter-spacing:-.055em;margin:0}h2{margin:0;font-size:1.25rem}h3{margin:0 0 10px}p,small{color:#466461}
+button,select,input,textarea{font:inherit;color:inherit;padding:.55em .7em;background:white;border:1px solid #abc5be;border-radius:.55em;max-width:100%}
+select,input,textarea{display:block;width:100%}textarea{height:72px}button,select{cursor:pointer}button.cta{background:#067666;color:white;border-color:#067666}
+button:hover{border-color:#086a58;box-shadow:0 0 0 1px #086a58}button:disabled{opacity:.45;cursor:auto}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #5849de;outline-offset:3px}
+#takes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:11px}
+audio{width:100%;margin-bottom:8px}label{display:block;margin-top:10px;font-size:.9rem;font-weight:620}strong{color:#087565}input,textarea,select{margin-top:6px;font-weight:480}
+[hidden]{display:none!important}#progress{font-size:.84rem}.cta{font-weight:650}
+</style>
+<main>
+<header><strong>Motif Atlas / Glasswater</strong><button id="save">Save ratings</button></header>
+<h1>Listening room</h1>
+<p>Use a comfortable level. Imagine the sound inside a game. You can stop at any point. Save the ratings as a local file before closing. This page sends nothing.</p>
+<label>Session<select id="mode"><option>Matched pairs · 5 trials</option><option>Music in context · 13 trials</option><option>Event recognition · 26 trials</option></select></label>
+<section>
+<div class="row"><h2 id="title"></h2><span id="progress"></span></div><p id="help"></p>
+<div id="takes"></div>
+<label id="vote">Which would you keep?
+<select id="choice"><option value="">Choose after listening</option><option>A</option><option>B</option><option>Both</option><option>Neither</option></select>
+</label>
+</section>
+<div class="row"><button id="prev">Previous</button><button id="reveal">Finish and reveal names</button><button class="cta" id="next">Next</button></div>
+<p role="status" id="status"></p><small>1 is poor and 5 is excellent. For fatigue, 1 means tiring and 5 means comfortable after repeated plays. Leave a field blank if you cannot judge it. The loop rating applies only to complete loops.</small>
+</main>
+<script>
+const pairs=/* PAIRS */[], trials=/* TRIALS */[];
+const el=id=>document.getElementById(id);
+const rnd=()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;
+function shuffle(items){for(let i=items.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[items[i],items[j]]=[items[j],items[i]]}return items}
+const createTake=t=>({...t,plays:0,wraps:0,rating:{}});
+const sets=[shuffle(pairs.map(p=>({context:p.context,kind:'Comparison',matched:p.matchedLUFS,tracks:shuffle(p.tracks.map(createTake))}))),
+ ...[false,true].map(fx=>shuffle(trials.filter(t=>(t.kind==='Effect')===fx).map(t=>({kind:t.kind,tracks:[createTake(t)]}))))];
+let at=[0,0,0],revealed=false;
+const mode=()=>el('mode').selectedIndex;
+const item=()=>sets[mode()][at[mode()]];
+function node(kind,value){const n=document.createElement(kind);n.textContent=value;return n}
+function question(parent,record,caption,type){
+ const label=node('label',caption),field=node(type,'');
+ if(type==='select'){field.add(new Option('—',''));for(let n=1;n<=5;n++)field.add(new Option(String(n),String(n)))}
+ field.value=record[caption]||'';field.oninput=()=>record[caption]=field.value;
+ field.disabled=revealed;label.append(field);parent.append(label);
+}
+function draw(){
+ document.querySelectorAll('audio').forEach(a=>a.pause());
+ const m=mode(),n=at[m],current=item(),dual=!m;
+ const container=el('takes');container.replaceChildren();
+ el('title').textContent=dual?current.context:current.kind;
+ el('help').textContent=dual?'Two equal-length excerpts matched to '+current.matched.toFixed(1)+' LUFS. Compare the two before choosing.':m===2?'Name the event you would use this for. Play it several times to catch irritating details.':current.kind==='Loop'?'Let this full loop repeat at least twice. Note any audible jump and its time.':'Listen through the resolution and the release tail.';
+ el('progress').textContent=(n+1)+' of '+sets[m].length;
+ el('prev').disabled=n===0;el('next').disabled=n===sets[m].length-1;
+ el('vote').hidden=!dual;el('choice').disabled=revealed;
+ el('choice').value=current.choice||'';el('choice').onchange=()=>current.choice=el('choice').value;
+ current.tracks.forEach((t,index)=>{
+   const box=node('div',''),title=node('h3',revealed?t.name:dual?'Take '+(index?'B':'A'):'Trial '+(n+1));
+   const a=node('audio','');a.src='audio/'+t.file;a.controls=true;a.preload='metadata';a.loop=current.kind==='Loop';a.volume=.7;
+   let previous=0;const count=node('small','');
+   const update=()=>count.textContent='Play starts '+t.plays+' · observed wraps '+t.wraps;update();
+   a.onplay=()=>{document.querySelectorAll('audio').forEach(b=>{if(b!==a)b.pause()});t.plays++;update()};
+   a.ontimeupdate=()=>{if(a.loop&&previous>a.duration-.45&&a.currentTime<.45&&a.duration>1){t.wraps++;update()}previous=a.currentTime};
+   a.onerror=()=>el('status').textContent='Could not open the audio. Extract the full folder and keep the audio subfolder beside Listen.html.';
+   box.append(title,a,count);
+   question(box,t.rating,'Which game event or mood?', 'input');
+   const grid=node('div','');grid.className='grid';
+   const criteria=['Fit','Clarity',...(m===2?[]:['Development']),...(a.loop?['Loop smoothness']:[]),'Fatigue comfort'];
+   criteria.forEach(c=>question(grid,t.rating,c,'select'));
+   box.append(grid);question(box,t.rating,'Artifacts, familiar phrases and timestamps','textarea');container.append(box);
+ });
+}
+el('mode').onchange=draw;el('prev').onclick=()=>{at[mode()]--;draw()};el('next').onclick=()=>{at[mode()]++;draw()};
+el('reveal').onclick=()=>{if(confirm('Finish all ratings for this session? Revealing the answers locks the scores.')){revealed=true;el('reveal').disabled=true;draw()}};
+el('save').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify({format:'motif-atlas-listener',version:1,revealed,sets},null,2)],{type:'application/json'}));
+ const a=node('a','');a.href=url;a.download='glasswater-ratings-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ el('status').textContent='Local ratings file prepared. Unrated items remain blank.';
+};draw();
+</script></html>

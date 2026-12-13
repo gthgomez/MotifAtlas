@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Glasswater Pass · Motif Atlas</title>
+  <link rel="stylesheet" href="./game.css">
+</head>
+<body style="margin:0;background:#eaf1ef">
+  <main id="trail" style="max-width:1040px;margin:auto;padding:clamp(8px,3.5vw,56px)">
+    <noscript>This interactive audio demo requires JavaScript and a local web server.</noscript>
+  </main>
+  <script type="module">
+    import { mountGame } from './atlas.js';
+    mountGame(document.getElementById('trail'));
+  </script>
+</body>
+</html>

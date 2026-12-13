@@ -1,0 +1,7105 @@
+{
+  "app": "motif-atlas",
+  "schemaVersion": 1,
+  "engineVersion": "1.1.0",
+  "savedAt": "2026-11-05T17:27:52.689Z",
+  "composition": {
+    "id": "comp-42819-17wp5pr",
+    "title": "Quiet Lantern",
+    "meta": {
+      "settings": {
+        "styleId": "pastoral-hearth",
+        "moodId": "peaceful",
+        "sceneId": "town",
+        "intensity": 0.6,
+        "complexity": 0.55,
+        "variation": 0.4,
+        "bars": 32,
+        "seed": 42819,
+        "key": "random",
+        "form": "random"
+      },
+      "resolved": {
+        "styleId": "pastoral-hearth",
+        "moodId": "peaceful",
+        "sceneId": "town",
+        "key": {
+          "rootPc": 6,
+          "mode": "major"
+        },
+        "form": "Intro-A-B-A2",
+        "tempo": 80,
+        "timeSignature": {
+          "beats": 4,
+          "beatUnit": 4
+        },
+        "ppq": 480,
+        "seeds": {
+          "master": 42819,
+          "structure": 78837464,
+          "harmony": 2455128063,
+          "melody": 3187923003,
+          "rhythm": 4202044587,
+          "bass": 3422573668,
+          "accomp": 759816316,
+          "perc": 2830868723,
+          "ornament": 3956289923,
+          "title": 2695223859
+        },
+        "soundPalette": "style-default"
+      },
+      "engineVersion": "1.1.0",
+      "schemaVersion": 1,
+      "generatedAt": "2026-11-05T17:27:52.659Z"
+    },
+    "ppq": 480,
+    "tracks": [
+      {
+        "id": "t0",
+        "name": "Lead",
+        "role": "lead",
+        "instrumentId": "electric-piano",
+        "channel": 0,
+        "events": [
+          {
+            "id": "mel-intro-1-0",
+            "pitch": 66,
+            "start": 0,
+            "duration": 240,
+            "velocity": 67,
+            "articulation": "staccato",
+            "label": "m641048|generated>fragment(2)|p0"
+          },
+          {
+            "id": "mel-intro-1-1",
+            "pitch": 70,
+            "start": 240,
+            "duration": 5280,
+            "velocity": 68,
+            "articulation": "tenuto",
+            "label": "m641048|generated>fragment(2)|p0"
+          },
+          {
+            "id": "mel-intro-1-2",
+            "pitch": 68,
+            "start": 5760,
+            "duration": 240,
+            "velocity": 71,
+            "articulation": "legato",
+            "label": "m641048|generated>fragment(3)|p1"
+          },
+          {
+            "id": "mel-intro-1-3",
+            "pitch": 70,
+            "start": 6840,
+            "duration": 120,
+            "velocity": 79,
+            "articulation": "legato",
+            "label": "m641048|generated>fragment(3)|p1"
+          },
+          {
+            "id": "mel-intro-1-4",
+            "pitch": 66,
+            "start": 9600,
+            "duration": 240,
+            "velocity": 78,
+            "articulation": "legato",
+            "label": "m641048|generated>fragment(3)|p1"
+          },
+          {
+            "id": "mel-intro-1-5",
+            "pitch": 71,
+            "start": 10680,
+            "duration": 600,
+            "velocity": 72,
+            "articulation": "tenuto",
+            "label": "m641048|generated>fragment(3)|p1"
+          },
+          {
+            "id": "mel-A-2-0",
+            "pitch": 70,
+            "start": 11520,
+            "duration": 240,
+            "velocity": 77,
+            "articulation": "legato",
+            "label": "m641048|generated|p0"
+          },
+          {
+            "id": "mel-A-2-1",
+            "pitch": 70,
+            "start": 11760,
+            "duration": 840,
+            "velocity": 71,
+            "articulation": "legato",
+            "label": "m641048|generated|p0"
+          },
+          {
+            "id": "mel-A-2-2",
+            "pitch": 70,
+            "start": 12600,
+            "duration": 120,
+            "velocity": 73,
+            "articulation": "legato",
+            "label": "m641048|generated|p0"
+          },
+          {
+            "id": "mel-A-2-3",
+            "pitch": 73,
+            "start": 12720,
+            "duration": 720,
+            "velocity": 83,
+            "articulation": "staccato",
+            "label": "m641048|generated|p0"
+          },
+          {
+            "id": "mel-A-2-4",
+            "pitch": 70,
+            "start": 13440,
+            "duration": 360,
+            "velocity": 83,
+            "articulation": "legato",
+            "label": "m641048|generated|p0"
+          },
+          {
+            "id": "mel-A-2-5",
+            "pitch": 73,
+            "start": 13800,
+            "duration": 960,
+            "velocity": 85,
+            "articulation": "legato",
+            "label": "m641048|generated|p0"
+          },
+          {
+            "id": "mel-A-2-6",
+            "pitch": 73,
+            "start": 14760,
+            "duration": 360,
+            "velocity": 86,
+            "articulation": "legato",
+            "label": "m641048|generated|p0"
+          },
+          {
+            "id": "mel-A-2-7",
+            "pitch": 68,
+            "start": 15360,
+            "duration": 240,
+            "velocity": 85,
+            "articulation": "accent",
+            "label": "m641048|generated|p0"
+          },
+          {
+            "id": "mel-A-2-8",
+            "pitch": 68,
+            "start": 15600,
+            "duration": 840,
+            "velocity": 77,
+            "articulation": "legato",
+            "label": "m641048|generated|p0"
+          },
+          {
+            "id": "mel-A-2-9",
+            "pitch": 70,
+            "start": 16440,
+            "duration": 120,
+            "velocity": 76,
+            "articulation": "legato",
+            "label": "m641048|generated|p0"
+          },
+          {
+            "id": "mel-A-2-10",
+            "pitch": 73,
+            "start": 16560,
+            "duration": 720,
+            "velocity": 83,
+            "articulation": "legato",
+            "label": "m641048|generated|p0"
+          },
+          {
+            "id": "mel-A-2-11",
+            "pitch": 73,
+            "start": 17280,
+            "duration": 360,
+            "velocity": 80,
+            "articulation": "legato",
+            "label": "m641048|generated|p0"
+          },
+          {
+            "id": "mel-A-2-12",
+            "pitch": 73,
+            "start": 17640,
+            "duration": 960,
+            "velocity": 79,
+            "articulation": "legato",
+            "label": "m641048|generated|p0"
+          },
+          {
+            "id": "mel-A-2-13",
+            "pitch": 73,
+            "start": 18600,
+            "duration": 360,
+            "velocity": 78,
+            "articulation": "tenuto",
+            "label": "m641048|generated|p0"
+          },
+          {
+            "id": "mel-A-2-14",
+            "pitch": 68,
+            "start": 19200,
+            "duration": 240,
+            "velocity": 79,
+            "articulation": "accent",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A-2-15",
+            "pitch": 68,
+            "start": 19440,
+            "duration": 840,
+            "velocity": 73,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A-2-16",
+            "pitch": 70,
+            "start": 20280,
+            "duration": 120,
+            "velocity": 75,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A-2-17",
+            "pitch": 73,
+            "start": 20400,
+            "duration": 720,
+            "velocity": 85,
+            "articulation": "staccato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A-2-18",
+            "pitch": 71,
+            "start": 21120,
+            "duration": 360,
+            "velocity": 85,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A-2-19",
+            "pitch": 73,
+            "start": 21480,
+            "duration": 960,
+            "velocity": 87,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A-2-20",
+            "pitch": 73,
+            "start": 22440,
+            "duration": 360,
+            "velocity": 88,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A-2-21",
+            "pitch": 66,
+            "start": 23040,
+            "duration": 240,
+            "velocity": 87,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A-2-22",
+            "pitch": 70,
+            "start": 23280,
+            "duration": 840,
+            "velocity": 79,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A-2-23",
+            "pitch": 70,
+            "start": 24120,
+            "duration": 120,
+            "velocity": 78,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A-2-24",
+            "pitch": 73,
+            "start": 24240,
+            "duration": 720,
+            "velocity": 85,
+            "articulation": "staccato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A-2-25",
+            "pitch": 70,
+            "start": 24960,
+            "duration": 360,
+            "velocity": 82,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A-2-26",
+            "pitch": 73,
+            "start": 25320,
+            "duration": 960,
+            "velocity": 81,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A-2-27",
+            "pitch": 66,
+            "start": 26280,
+            "duration": 360,
+            "velocity": 80,
+            "articulation": "tenuto",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-B-3-0",
+            "pitch": 66,
+            "start": 26880,
+            "duration": 720,
+            "velocity": 76,
+            "articulation": "legato",
+            "label": "m690811|generated|p0"
+          },
+          {
+            "id": "mel-B-3-1",
+            "pitch": 66,
+            "start": 27840,
+            "duration": 960,
+            "velocity": 71,
+            "articulation": "legato",
+            "label": "m690811|generated|p0"
+          },
+          {
+            "id": "mel-B-3-2",
+            "pitch": 66,
+            "start": 28800,
+            "duration": 120,
+            "velocity": 89,
+            "articulation": "legato",
+            "label": "m690811|generated|p0"
+          },
+          {
+            "id": "mel-B-3-3",
+            "pitch": 66,
+            "start": 28920,
+            "duration": 360,
+            "velocity": 75,
+            "articulation": "legato",
+            "label": "m690811|generated|p0"
+          },
+          {
+            "id": "mel-B-3-4",
+            "pitch": 66,
+            "start": 29280,
+            "duration": 1200,
+            "velocity": 77,
+            "articulation": "staccato",
+            "label": "m690811|generated|p0"
+          },
+          {
+            "id": "mel-B-3-5",
+            "pitch": 66,
+            "start": 30720,
+            "duration": 720,
+            "velocity": 84,
+            "articulation": "legato",
+            "label": "m690811|generated|p0"
+          },
+          {
+            "id": "mel-B-3-6",
+            "pitch": 65,
+            "start": 31440,
+            "duration": 240,
+            "velocity": 77,
+            "articulation": "legato",
+            "label": "m690811|generated|p0"
+          },
+          {
+            "id": "mel-B-3-7",
+            "pitch": 66,
+            "start": 31680,
+            "duration": 960,
+            "velocity": 75,
+            "articulation": "staccato",
+            "label": "m690811|generated|p0"
+          },
+          {
+            "id": "mel-B-3-8",
+            "pitch": 66,
+            "start": 32640,
+            "duration": 120,
+            "velocity": 89,
+            "articulation": "legato",
+            "label": "m690811|generated|p0"
+          },
+          {
+            "id": "mel-B-3-9",
+            "pitch": 66,
+            "start": 32760,
+            "duration": 360,
+            "velocity": 71,
+            "articulation": "legato",
+            "label": "m690811|generated|p0"
+          },
+          {
+            "id": "mel-B-3-10",
+            "pitch": 63,
+            "start": 33120,
+            "duration": 1200,
+            "velocity": 69,
+            "articulation": "tenuto",
+            "label": "m690811|generated|p0"
+          },
+          {
+            "id": "mel-B-3-11",
+            "pitch": 65,
+            "start": 34560,
+            "duration": 720,
+            "velocity": 78,
+            "articulation": "legato",
+            "label": "m690811|generated|p1"
+          },
+          {
+            "id": "mel-B-3-12",
+            "pitch": 65,
+            "start": 35520,
+            "duration": 960,
+            "velocity": 73,
+            "articulation": "legato",
+            "label": "m690811|generated|p1"
+          },
+          {
+            "id": "mel-B-3-13",
+            "pitch": 68,
+            "start": 36480,
+            "duration": 120,
+            "velocity": 91,
+            "articulation": "staccato",
+            "label": "m690811|generated|p1"
+          },
+          {
+            "id": "mel-B-3-14",
+            "pitch": 66,
+            "start": 36600,
+            "duration": 360,
+            "velocity": 77,
+            "articulation": "legato",
+            "label": "m690811|generated|p1"
+          },
+          {
+            "id": "mel-B-3-15",
+            "pitch": 65,
+            "start": 36960,
+            "duration": 1200,
+            "velocity": 79,
+            "articulation": "legato",
+            "label": "m690811|generated|p1"
+          },
+          {
+            "id": "mel-B-3-16",
+            "pitch": 66,
+            "start": 38400,
+            "duration": 720,
+            "velocity": 86,
+            "articulation": "legato",
+            "label": "m690811|generated|p1"
+          },
+          {
+            "id": "mel-B-3-17",
+            "pitch": 65,
+            "start": 39120,
+            "duration": 240,
+            "velocity": 79,
+            "articulation": "staccato",
+            "label": "m690811|generated|p1"
+          },
+          {
+            "id": "mel-B-3-18",
+            "pitch": 66,
+            "start": 39360,
+            "duration": 960,
+            "velocity": 77,
+            "articulation": "legato",
+            "label": "m690811|generated|p1"
+          },
+          {
+            "id": "mel-B-3-19",
+            "pitch": 66,
+            "start": 40320,
+            "duration": 120,
+            "velocity": 91,
+            "articulation": "legato",
+            "label": "m690811|generated|p1"
+          },
+          {
+            "id": "mel-B-3-20",
+            "pitch": 66,
+            "start": 40440,
+            "duration": 360,
+            "velocity": 73,
+            "articulation": "staccato",
+            "label": "m690811|generated|p1"
+          },
+          {
+            "id": "mel-B-3-21",
+            "pitch": 61,
+            "start": 40800,
+            "duration": 1200,
+            "velocity": 71,
+            "articulation": "tenuto",
+            "label": "m690811|generated|p1"
+          },
+          {
+            "id": "mel-A2-4-0",
+            "pitch": 73,
+            "start": 42240,
+            "duration": 240,
+            "velocity": 82,
+            "articulation": "legato",
+            "label": "m641048|generated>register(+12)|p0"
+          },
+          {
+            "id": "mel-A2-4-1",
+            "pitch": 73,
+            "start": 42480,
+            "duration": 840,
+            "velocity": 77,
+            "articulation": "staccato",
+            "label": "m641048|generated>register(+12)|p0"
+          },
+          {
+            "id": "mel-A2-4-2",
+            "pitch": 75,
+            "start": 43320,
+            "duration": 120,
+            "velocity": 78,
+            "articulation": "legato",
+            "label": "m641048|generated>register(+12)|p0"
+          },
+          {
+            "id": "mel-A2-4-3",
+            "pitch": 77,
+            "start": 43440,
+            "duration": 720,
+            "velocity": 88,
+            "articulation": "legato",
+            "label": "m641048|generated>register(+12)|p0"
+          },
+          {
+            "id": "mel-A2-4-4",
+            "pitch": 73,
+            "start": 44160,
+            "duration": 360,
+            "velocity": 88,
+            "articulation": "accent",
+            "label": "m641048|generated>register(+12)|p0"
+          },
+          {
+            "id": "mel-A2-4-5",
+            "pitch": 77,
+            "start": 44520,
+            "duration": 960,
+            "velocity": 90,
+            "articulation": "staccato",
+            "label": "m641048|generated>register(+12)|p0"
+          },
+          {
+            "id": "mel-A2-4-6",
+            "pitch": 77,
+            "start": 45480,
+            "duration": 360,
+            "velocity": 90,
+            "articulation": "legato",
+            "label": "m641048|generated>register(+12)|p0"
+          },
+          {
+            "id": "mel-A2-4-7",
+            "pitch": 75,
+            "start": 46080,
+            "duration": 240,
+            "velocity": 90,
+            "articulation": "legato",
+            "label": "m641048|generated>register(+12)|p0"
+          },
+          {
+            "id": "mel-A2-4-8",
+            "pitch": 75,
+            "start": 46320,
+            "duration": 840,
+            "velocity": 83,
+            "articulation": "legato",
+            "label": "m641048|generated>register(+12)|p0"
+          },
+          {
+            "id": "mel-A2-4-9",
+            "pitch": 75,
+            "start": 47160,
+            "duration": 120,
+            "velocity": 83,
+            "articulation": "legato",
+            "label": "m641048|generated>register(+12)|p0"
+          },
+          {
+            "id": "mel-A2-4-10",
+            "pitch": 75,
+            "start": 47280,
+            "duration": 720,
+            "velocity": 91,
+            "articulation": "legato",
+            "label": "m641048|generated>register(+12)|p0"
+          },
+          {
+            "id": "mel-A2-4-11",
+            "pitch": 75,
+            "start": 48000,
+            "duration": 360,
+            "velocity": 89,
+            "articulation": "legato",
+            "label": "m641048|generated>register(+12)|p0"
+          },
+          {
+            "id": "mel-A2-4-12",
+            "pitch": 75,
+            "start": 48360,
+            "duration": 960,
+            "velocity": 90,
+            "articulation": "legato",
+            "label": "m641048|generated>register(+12)|p0"
+          },
+          {
+            "id": "mel-A2-4-13",
+            "pitch": 77,
+            "start": 49320,
+            "duration": 360,
+            "velocity": 89,
+            "articulation": "legato",
+            "label": "m641048|generated>register(+12)|p0"
+          },
+          {
+            "id": "mel-A2-4-14",
+            "pitch": 73,
+            "start": 49920,
+            "duration": 240,
+            "velocity": 87,
+            "articulation": "accent",
+            "label": "m641048|generated>register(+12)|p0"
+          },
+          {
+            "id": "mel-A2-4-15",
+            "pitch": 77,
+            "start": 50160,
+            "duration": 840,
+            "velocity": 78,
+            "articulation": "staccato",
+            "label": "m641048|generated>register(+12)|p0"
+          },
+          {
+            "id": "mel-A2-4-16",
+            "pitch": 75,
+            "start": 51000,
+            "duration": 120,
+            "velocity": 77,
+            "articulation": "legato",
+            "label": "m641048|generated>register(+12)|p0"
+          },
+          {
+            "id": "mel-A2-4-17",
+            "pitch": 73,
+            "start": 51120,
+            "duration": 480,
+            "velocity": 83,
+            "articulation": "tenuto",
+            "label": "m641048|generated>register(+12)|p0"
+          },
+          {
+            "id": "mel-A2-4-18",
+            "pitch": 68,
+            "start": 51840,
+            "duration": 240,
+            "velocity": 82,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A2-4-19",
+            "pitch": 70,
+            "start": 52080,
+            "duration": 840,
+            "velocity": 77,
+            "articulation": "staccato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A2-4-20",
+            "pitch": 70,
+            "start": 52920,
+            "duration": 120,
+            "velocity": 78,
+            "articulation": "staccato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A2-4-21",
+            "pitch": 73,
+            "start": 53040,
+            "duration": 720,
+            "velocity": 88,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A2-4-22",
+            "pitch": 71,
+            "start": 53760,
+            "duration": 360,
+            "velocity": 88,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A2-4-23",
+            "pitch": 73,
+            "start": 54120,
+            "duration": 960,
+            "velocity": 90,
+            "articulation": "staccato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A2-4-24",
+            "pitch": 73,
+            "start": 55080,
+            "duration": 360,
+            "velocity": 90,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A2-4-25",
+            "pitch": 66,
+            "start": 55680,
+            "duration": 240,
+            "velocity": 90,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A2-4-26",
+            "pitch": 70,
+            "start": 55920,
+            "duration": 840,
+            "velocity": 83,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A2-4-27",
+            "pitch": 70,
+            "start": 56760,
+            "duration": 120,
+            "velocity": 83,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A2-4-28",
+            "pitch": 73,
+            "start": 56880,
+            "duration": 720,
+            "velocity": 91,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A2-4-29",
+            "pitch": 73,
+            "start": 57600,
+            "duration": 360,
+            "velocity": 89,
+            "articulation": "accent",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A2-4-30",
+            "pitch": 73,
+            "start": 57960,
+            "duration": 960,
+            "velocity": 90,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A2-4-31",
+            "pitch": 73,
+            "start": 58920,
+            "duration": 360,
+            "velocity": 89,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A2-4-32",
+            "pitch": 66,
+            "start": 59520,
+            "duration": 240,
+            "velocity": 87,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A2-4-33",
+            "pitch": 70,
+            "start": 59760,
+            "duration": 840,
+            "velocity": 78,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A2-4-34",
+            "pitch": 70,
+            "start": 60600,
+            "duration": 120,
+            "velocity": 77,
+            "articulation": "legato",
+            "label": "m641048|generated|p1"
+          },
+          {
+            "id": "mel-A2-4-35",
+            "pitch": 73,
+            "start": 60720,
+            "duration": 480,
+            "velocity": 83,
+            "articulation": "tenuto",
+            "label": "m641048|generated|p1"
+          }
+        ],
+        "volume": 0.9,
+        "pan": 0.06,
+        "layerId": "lead"
+      },
+      {
+        "id": "t1",
+        "name": "Harmony",
+        "role": "harmony",
+        "instrumentId": "electric-piano",
+        "channel": 2,
+        "events": [
+          {
+            "id": "acc-A-2-0",
+            "pitch": 58,
+            "start": 11520,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-1",
+            "pitch": 61,
+            "start": 11520,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-2",
+            "pitch": 70,
+            "start": 11520,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-3",
+            "pitch": 58,
+            "start": 12480,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-4",
+            "pitch": 61,
+            "start": 12480,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-5",
+            "pitch": 70,
+            "start": 12480,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-6",
+            "pitch": 58,
+            "start": 13440,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-7",
+            "pitch": 61,
+            "start": 13440,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-8",
+            "pitch": 70,
+            "start": 13440,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-9",
+            "pitch": 58,
+            "start": 14400,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-10",
+            "pitch": 61,
+            "start": 14400,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-11",
+            "pitch": 70,
+            "start": 14400,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-12",
+            "pitch": 61,
+            "start": 15360,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-13",
+            "pitch": 65,
+            "start": 15360,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-14",
+            "pitch": 68,
+            "start": 15360,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-15",
+            "pitch": 61,
+            "start": 16320,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-16",
+            "pitch": 65,
+            "start": 16320,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-17",
+            "pitch": 68,
+            "start": 16320,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-18",
+            "pitch": 61,
+            "start": 17280,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-19",
+            "pitch": 65,
+            "start": 17280,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-20",
+            "pitch": 68,
+            "start": 17280,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-21",
+            "pitch": 61,
+            "start": 18240,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-22",
+            "pitch": 65,
+            "start": 18240,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-23",
+            "pitch": 68,
+            "start": 18240,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-24",
+            "pitch": 61,
+            "start": 19200,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-25",
+            "pitch": 65,
+            "start": 19200,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-26",
+            "pitch": 68,
+            "start": 19200,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-27",
+            "pitch": 61,
+            "start": 20160,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-28",
+            "pitch": 65,
+            "start": 20160,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-29",
+            "pitch": 68,
+            "start": 20160,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-30",
+            "pitch": 61,
+            "start": 21120,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-31",
+            "pitch": 65,
+            "start": 21120,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-32",
+            "pitch": 68,
+            "start": 21120,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-33",
+            "pitch": 61,
+            "start": 22080,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-34",
+            "pitch": 65,
+            "start": 22080,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-35",
+            "pitch": 68,
+            "start": 22080,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-36",
+            "pitch": 61,
+            "start": 23040,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-37",
+            "pitch": 66,
+            "start": 23040,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-38",
+            "pitch": 70,
+            "start": 23040,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-39",
+            "pitch": 61,
+            "start": 24000,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-40",
+            "pitch": 66,
+            "start": 24000,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-41",
+            "pitch": 70,
+            "start": 24000,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-42",
+            "pitch": 61,
+            "start": 24960,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-43",
+            "pitch": 66,
+            "start": 24960,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-44",
+            "pitch": 70,
+            "start": 24960,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-45",
+            "pitch": 61,
+            "start": 25920,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-46",
+            "pitch": 66,
+            "start": 25920,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A-2-47",
+            "pitch": 70,
+            "start": 25920,
+            "duration": 672,
+            "velocity": 57,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-0",
+            "pitch": 73,
+            "start": 42240,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-1",
+            "pitch": 78,
+            "start": 42240,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-2",
+            "pitch": 73,
+            "start": 43200,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-3",
+            "pitch": 78,
+            "start": 43200,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-4",
+            "pitch": 73,
+            "start": 44160,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-5",
+            "pitch": 78,
+            "start": 44160,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-6",
+            "pitch": 73,
+            "start": 45120,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-7",
+            "pitch": 78,
+            "start": 45120,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-8",
+            "pitch": 75,
+            "start": 46080,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-9",
+            "pitch": 78,
+            "start": 46080,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-10",
+            "pitch": 75,
+            "start": 47040,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-11",
+            "pitch": 78,
+            "start": 47040,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-12",
+            "pitch": 75,
+            "start": 48000,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-13",
+            "pitch": 78,
+            "start": 48000,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-14",
+            "pitch": 75,
+            "start": 48960,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-15",
+            "pitch": 78,
+            "start": 48960,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-16",
+            "pitch": 77,
+            "start": 49920,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-17",
+            "pitch": 77,
+            "start": 50880,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-18",
+            "pitch": 77,
+            "start": 51840,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-19",
+            "pitch": 77,
+            "start": 52800,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-20",
+            "pitch": 78,
+            "start": 53760,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-21",
+            "pitch": 78,
+            "start": 54720,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-22",
+            "pitch": 78,
+            "start": 55680,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-23",
+            "pitch": 78,
+            "start": 56640,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-24",
+            "pitch": 73,
+            "start": 57600,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-25",
+            "pitch": 78,
+            "start": 57600,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-26",
+            "pitch": 73,
+            "start": 58560,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-27",
+            "pitch": 78,
+            "start": 58560,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-28",
+            "pitch": 73,
+            "start": 59520,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-29",
+            "pitch": 78,
+            "start": 59520,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-30",
+            "pitch": 73,
+            "start": 60480,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          },
+          {
+            "id": "acc-A2-4-31",
+            "pitch": 78,
+            "start": 60480,
+            "duration": 672,
+            "velocity": 59,
+            "articulation": "legato",
+            "label": "accomp-block-chords"
+          }
+        ],
+        "volume": 0.62,
+        "pan": 0.2,
+        "layerId": "harmony"
+      },
+      {
+        "id": "t2",
+        "name": "Pad",
+        "role": "pad",
+        "instrumentId": "analog-pad",
+        "channel": 4,
+        "events": [
+          {
+            "id": "acc-intro-1-0",
+            "pitch": 54,
+            "start": 0,
+            "duration": 3840,
+            "velocity": 49,
+            "articulation": "legato",
+            "label": "accomp-pad"
+          },
+          {
+            "id": "acc-intro-1-1",
+            "pitch": 70,
+            "start": 0,
+            "duration": 3840,
+            "velocity": 49,
+            "articulation": "legato",
+            "label": "accomp-pad"
+          },
+          {
+            "id": "acc-intro-1-2",
+            "pitch": 73,
+            "start": 0,
+            "duration": 3840,
+            "velocity": 49,
+            "articulation": "legato",
+            "label": "accomp-pad"
+          },
+          {
+            "id": "acc-intro-1-3",
+            "pitch": 58,
+            "start": 3840,
+            "duration": 3840,
+            "velocity": 49,
+            "articulation": "legato",
+            "label": "accomp-pad"
+          },
+          {
+            "id": "acc-intro-1-4",
+            "pitch": 73,
+            "start": 3840,
+            "duration": 3840,
+            "velocity": 49,
+            "articulation": "legato",
+            "label": "accomp-pad"
+          },
+          {
+            "id": "acc-intro-1-5",
+            "pitch": 77,
+            "start": 3840,
+            "duration": 3840,
+            "velocity": 49,
+            "articulation": "legato",
+            "label": "accomp-pad"
+          },
+          {
+            "id": "acc-intro-1-6",
+            "pitch": 59,
+            "start": 7680,
+            "duration": 3840,
+            "velocity": 49,
+            "articulation": "legato",
+            "label": "accomp-pad"
+          },
+          {
+            "id": "acc-intro-1-7",
+            "pitch": 75,
+            "start": 7680,
+            "duration": 3840,
+            "velocity": 49,
+            "articulation": "legato",
+            "label": "accomp-pad"
+          },
+          {
+            "id": "acc-intro-1-8",
+            "pitch": 78,
+            "start": 7680,
+            "duration": 3840,
+            "velocity": 49,
+            "articulation": "legato",
+            "label": "accomp-pad"
+          },
+          {
+            "id": "acc-B-3-0",
+            "pitch": 66,
+            "start": 26880,
+            "duration": 3840,
+            "velocity": 50,
+            "articulation": "legato",
+            "label": "accomp-pad"
+          },
+          {
+            "id": "acc-B-3-1",
+            "pitch": 70,
+            "start": 26880,
+            "duration": 3840,
+            "velocity": 50,
+            "articulation": "legato",
+            "label": "accomp-pad"
+          },
+          {
+            "id": "acc-B-3-2",
+            "pitch": 73,
+            "start": 26880,
+            "duration": 3840,
+            "velocity": 50,
+            "articulation": "legato",
+            "label": "accomp-pad"
+          },
+          {
+            "id": "acc-B-3-3",
+            "pitch": 71,
+            "start": 30720,
+            "duration": 3840,
+            "velocity": 50,
+            "articulation": "legato",
+            "label": "accomp-pad"
+          },
+          {
+            "id": "acc-B-3-4",
+            "pitch": 75,
+            "start": 30720,
+            "duration": 3840,
+            "velocity": 50,
+            "articulation": "legato",
+            "label": "accomp-pad"
+          },
+          {
+            "id": "acc-B-3-5",
+            "pitch": 78,
+            "start": 30720,
+            "duration": 3840,
+            "velocity": 50,
+            "articulation": "legato",
+            "label": "accomp-pad"
+          },
+          {
+            "id": "acc-B-3-6",
+            "pitch": 73,
+            "start": 34560,
+            "duration": 3840,
+            "velocity": 50,
+            "articulation": "legato",
+            "label": "accomp-pad"
+          },
+          {
+            "id": "acc-B-3-7",
+            "pitch": 77,
+            "start": 34560,
+            "duration": 3840,
+            "velocity": 50,
+            "articulation": "legato",
+            "label": "accomp-pad"
+          },
+          {
+            "id": "acc-B-3-8",
+            "pitch": 78,
+            "start": 38400,
+            "duration": 3840,
+            "velocity": 50,
+            "articulation": "legato",
+            "label": "accomp-pad"
+          }
+        ],
+        "volume": 0.55,
+        "pan": -0.16,
+        "layerId": "pad"
+      },
+      {
+        "id": "t3",
+        "name": "Bass",
+        "role": "bass",
+        "instrumentId": "pluck-bass",
+        "channel": 3,
+        "events": [
+          {
+            "id": "bass-intro-1-0",
+            "pitch": 42,
+            "start": 0,
+            "duration": 384,
+            "velocity": 61,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-intro-1-1",
+            "pitch": 37,
+            "start": 960,
+            "duration": 336,
+            "velocity": 55,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-intro-1-2",
+            "pitch": 42,
+            "start": 1920,
+            "duration": 384,
+            "velocity": 61,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-intro-1-3",
+            "pitch": 37,
+            "start": 2880,
+            "duration": 336,
+            "velocity": 55,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-intro-1-4",
+            "pitch": 46,
+            "start": 3840,
+            "duration": 384,
+            "velocity": 61,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-intro-1-5",
+            "pitch": 41,
+            "start": 4800,
+            "duration": 336,
+            "velocity": 55,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-intro-1-6",
+            "pitch": 46,
+            "start": 5760,
+            "duration": 384,
+            "velocity": 61,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-intro-1-7",
+            "pitch": 41,
+            "start": 6720,
+            "duration": 336,
+            "velocity": 55,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-intro-1-8",
+            "pitch": 47,
+            "start": 7680,
+            "duration": 384,
+            "velocity": 61,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-intro-1-9",
+            "pitch": 42,
+            "start": 8640,
+            "duration": 336,
+            "velocity": 55,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-intro-1-10",
+            "pitch": 47,
+            "start": 9600,
+            "duration": 384,
+            "velocity": 61,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-intro-1-11",
+            "pitch": 42,
+            "start": 10560,
+            "duration": 336,
+            "velocity": 55,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A-2-0",
+            "pitch": 46,
+            "start": 11520,
+            "duration": 384,
+            "velocity": 63,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A-2-1",
+            "pitch": 37,
+            "start": 12480,
+            "duration": 336,
+            "velocity": 57,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A-2-2",
+            "pitch": 46,
+            "start": 13440,
+            "duration": 384,
+            "velocity": 63,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A-2-3",
+            "pitch": 37,
+            "start": 14400,
+            "duration": 336,
+            "velocity": 57,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A-2-4",
+            "pitch": 37,
+            "start": 15360,
+            "duration": 384,
+            "velocity": 63,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A-2-5",
+            "pitch": 44,
+            "start": 16320,
+            "duration": 336,
+            "velocity": 57,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A-2-6",
+            "pitch": 37,
+            "start": 17280,
+            "duration": 384,
+            "velocity": 63,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A-2-7",
+            "pitch": 44,
+            "start": 18240,
+            "duration": 336,
+            "velocity": 57,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A-2-8",
+            "pitch": 37,
+            "start": 19200,
+            "duration": 384,
+            "velocity": 63,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A-2-9",
+            "pitch": 44,
+            "start": 20160,
+            "duration": 336,
+            "velocity": 57,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A-2-10",
+            "pitch": 37,
+            "start": 21120,
+            "duration": 384,
+            "velocity": 63,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A-2-11",
+            "pitch": 44,
+            "start": 22080,
+            "duration": 336,
+            "velocity": 57,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A-2-12",
+            "pitch": 37,
+            "start": 23040,
+            "duration": 384,
+            "velocity": 63,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A-2-13",
+            "pitch": 37,
+            "start": 24000,
+            "duration": 336,
+            "velocity": 57,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A-2-14",
+            "pitch": 37,
+            "start": 24960,
+            "duration": 384,
+            "velocity": 63,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A-2-15",
+            "pitch": 37,
+            "start": 25920,
+            "duration": 336,
+            "velocity": 57,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-B-3-0",
+            "pitch": 42,
+            "start": 26880,
+            "duration": 384,
+            "velocity": 62,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-B-3-1",
+            "pitch": 37,
+            "start": 27840,
+            "duration": 336,
+            "velocity": 56,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-B-3-2",
+            "pitch": 42,
+            "start": 28800,
+            "duration": 384,
+            "velocity": 62,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-B-3-3",
+            "pitch": 37,
+            "start": 29760,
+            "duration": 336,
+            "velocity": 56,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-B-3-4",
+            "pitch": 47,
+            "start": 30720,
+            "duration": 384,
+            "velocity": 62,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-B-3-5",
+            "pitch": 42,
+            "start": 31680,
+            "duration": 336,
+            "velocity": 56,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-B-3-6",
+            "pitch": 47,
+            "start": 32640,
+            "duration": 384,
+            "velocity": 62,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-B-3-7",
+            "pitch": 42,
+            "start": 33600,
+            "duration": 336,
+            "velocity": 56,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-B-3-8",
+            "pitch": 37,
+            "start": 34560,
+            "duration": 384,
+            "velocity": 62,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-B-3-9",
+            "pitch": 44,
+            "start": 35520,
+            "duration": 336,
+            "velocity": 56,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-B-3-10",
+            "pitch": 37,
+            "start": 36480,
+            "duration": 384,
+            "velocity": 62,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-B-3-11",
+            "pitch": 44,
+            "start": 37440,
+            "duration": 336,
+            "velocity": 56,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-B-3-12",
+            "pitch": 42,
+            "start": 38400,
+            "duration": 384,
+            "velocity": 62,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-B-3-13",
+            "pitch": 37,
+            "start": 39360,
+            "duration": 336,
+            "velocity": 56,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-B-3-14",
+            "pitch": 42,
+            "start": 40320,
+            "duration": 384,
+            "velocity": 62,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-B-3-15",
+            "pitch": 37,
+            "start": 41280,
+            "duration": 336,
+            "velocity": 56,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-0",
+            "pitch": 37,
+            "start": 42240,
+            "duration": 384,
+            "velocity": 66,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-1",
+            "pitch": 37,
+            "start": 43200,
+            "duration": 336,
+            "velocity": 60,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-2",
+            "pitch": 37,
+            "start": 44160,
+            "duration": 384,
+            "velocity": 66,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-3",
+            "pitch": 37,
+            "start": 45120,
+            "duration": 336,
+            "velocity": 60,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-4",
+            "pitch": 39,
+            "start": 46080,
+            "duration": 384,
+            "velocity": 66,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-5",
+            "pitch": 42,
+            "start": 47040,
+            "duration": 336,
+            "velocity": 60,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-6",
+            "pitch": 39,
+            "start": 48000,
+            "duration": 384,
+            "velocity": 66,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-7",
+            "pitch": 42,
+            "start": 48960,
+            "duration": 336,
+            "velocity": 60,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-8",
+            "pitch": 41,
+            "start": 49920,
+            "duration": 384,
+            "velocity": 66,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-9",
+            "pitch": 44,
+            "start": 50880,
+            "duration": 336,
+            "velocity": 60,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-10",
+            "pitch": 41,
+            "start": 51840,
+            "duration": 384,
+            "velocity": 66,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-11",
+            "pitch": 44,
+            "start": 52800,
+            "duration": 336,
+            "velocity": 60,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-12",
+            "pitch": 42,
+            "start": 53760,
+            "duration": 384,
+            "velocity": 66,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-13",
+            "pitch": 37,
+            "start": 54720,
+            "duration": 336,
+            "velocity": 60,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-14",
+            "pitch": 42,
+            "start": 55680,
+            "duration": 384,
+            "velocity": 66,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-15",
+            "pitch": 37,
+            "start": 56640,
+            "duration": 336,
+            "velocity": 60,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-16",
+            "pitch": 37,
+            "start": 57600,
+            "duration": 384,
+            "velocity": 66,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-17",
+            "pitch": 37,
+            "start": 58560,
+            "duration": 336,
+            "velocity": 60,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-18",
+            "pitch": 37,
+            "start": 59520,
+            "duration": 384,
+            "velocity": 66,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          },
+          {
+            "id": "bass-A2-4-19",
+            "pitch": 37,
+            "start": 60480,
+            "duration": 336,
+            "velocity": 60,
+            "articulation": "normal",
+            "label": "bass-root-fifth"
+          }
+        ],
+        "volume": 0.85,
+        "pan": 0,
+        "layerId": "bass"
+      },
+      {
+        "id": "t4",
+        "name": "Percussion",
+        "role": "percussion",
+        "instrumentId": "perc-kit",
+        "channel": 9,
+        "events": [
+          {
+            "id": "perc-s6-0",
+            "pitch": 36,
+            "start": 11520,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-4",
+            "pitch": 42,
+            "start": 11520,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-8",
+            "pitch": 51,
+            "start": 11520,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-10",
+            "pitch": 70,
+            "start": 11520,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-11",
+            "pitch": 70,
+            "start": 11760,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-2",
+            "pitch": 38,
+            "start": 12000,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-5",
+            "pitch": 42,
+            "start": 12000,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-12",
+            "pitch": 70,
+            "start": 12000,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-13",
+            "pitch": 70,
+            "start": 12240,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-1",
+            "pitch": 36,
+            "start": 12480,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-6",
+            "pitch": 42,
+            "start": 12480,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-9",
+            "pitch": 51,
+            "start": 12480,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-14",
+            "pitch": 70,
+            "start": 12480,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-15",
+            "pitch": 70,
+            "start": 12720,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-3",
+            "pitch": 38,
+            "start": 12960,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-7",
+            "pitch": 42,
+            "start": 12960,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-16",
+            "pitch": 70,
+            "start": 12960,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-17",
+            "pitch": 70,
+            "start": 13200,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-18",
+            "pitch": 36,
+            "start": 13440,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-22",
+            "pitch": 42,
+            "start": 13440,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-26",
+            "pitch": 51,
+            "start": 13440,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-28",
+            "pitch": 70,
+            "start": 13440,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-29",
+            "pitch": 70,
+            "start": 13680,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-20",
+            "pitch": 38,
+            "start": 13920,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-23",
+            "pitch": 42,
+            "start": 13920,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-30",
+            "pitch": 70,
+            "start": 13920,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-31",
+            "pitch": 70,
+            "start": 14160,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-19",
+            "pitch": 36,
+            "start": 14400,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-24",
+            "pitch": 42,
+            "start": 14400,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-27",
+            "pitch": 51,
+            "start": 14400,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-32",
+            "pitch": 70,
+            "start": 14400,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-33",
+            "pitch": 70,
+            "start": 14640,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-21",
+            "pitch": 38,
+            "start": 14880,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-25",
+            "pitch": 42,
+            "start": 14880,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-34",
+            "pitch": 70,
+            "start": 14880,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-35",
+            "pitch": 70,
+            "start": 15120,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-36",
+            "pitch": 36,
+            "start": 15360,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-40",
+            "pitch": 42,
+            "start": 15360,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-44",
+            "pitch": 51,
+            "start": 15360,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-46",
+            "pitch": 70,
+            "start": 15360,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-47",
+            "pitch": 70,
+            "start": 15600,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-38",
+            "pitch": 38,
+            "start": 15840,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-41",
+            "pitch": 42,
+            "start": 15840,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-48",
+            "pitch": 70,
+            "start": 15840,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-49",
+            "pitch": 70,
+            "start": 16080,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-37",
+            "pitch": 36,
+            "start": 16320,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-42",
+            "pitch": 42,
+            "start": 16320,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-45",
+            "pitch": 51,
+            "start": 16320,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-50",
+            "pitch": 70,
+            "start": 16320,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-51",
+            "pitch": 70,
+            "start": 16560,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-39",
+            "pitch": 38,
+            "start": 16800,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-43",
+            "pitch": 42,
+            "start": 16800,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-52",
+            "pitch": 70,
+            "start": 16800,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-53",
+            "pitch": 70,
+            "start": 17040,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-54",
+            "pitch": 36,
+            "start": 17280,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-58",
+            "pitch": 42,
+            "start": 17280,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-62",
+            "pitch": 51,
+            "start": 17280,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-64",
+            "pitch": 70,
+            "start": 17280,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-65",
+            "pitch": 70,
+            "start": 17520,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-56",
+            "pitch": 38,
+            "start": 17760,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-59",
+            "pitch": 42,
+            "start": 17760,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-66",
+            "pitch": 70,
+            "start": 17760,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-67",
+            "pitch": 70,
+            "start": 18000,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-55",
+            "pitch": 36,
+            "start": 18240,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-60",
+            "pitch": 42,
+            "start": 18240,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-63",
+            "pitch": 51,
+            "start": 18240,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-68",
+            "pitch": 70,
+            "start": 18240,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-69",
+            "pitch": 70,
+            "start": 18480,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-57",
+            "pitch": 38,
+            "start": 18720,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-61",
+            "pitch": 42,
+            "start": 18720,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-70",
+            "pitch": 70,
+            "start": 18720,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-71",
+            "pitch": 70,
+            "start": 18960,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-72",
+            "pitch": 36,
+            "start": 19200,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-76",
+            "pitch": 42,
+            "start": 19200,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-80",
+            "pitch": 51,
+            "start": 19200,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-82",
+            "pitch": 70,
+            "start": 19200,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-83",
+            "pitch": 70,
+            "start": 19440,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-74",
+            "pitch": 38,
+            "start": 19680,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-77",
+            "pitch": 42,
+            "start": 19680,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-84",
+            "pitch": 70,
+            "start": 19680,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-85",
+            "pitch": 70,
+            "start": 19920,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-73",
+            "pitch": 36,
+            "start": 20160,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-78",
+            "pitch": 42,
+            "start": 20160,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-81",
+            "pitch": 51,
+            "start": 20160,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-86",
+            "pitch": 70,
+            "start": 20160,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-87",
+            "pitch": 70,
+            "start": 20400,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-75",
+            "pitch": 38,
+            "start": 20640,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-79",
+            "pitch": 42,
+            "start": 20640,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-88",
+            "pitch": 70,
+            "start": 20640,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-89",
+            "pitch": 70,
+            "start": 20880,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-90",
+            "pitch": 36,
+            "start": 21120,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-94",
+            "pitch": 42,
+            "start": 21120,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-98",
+            "pitch": 51,
+            "start": 21120,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-100",
+            "pitch": 70,
+            "start": 21120,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-101",
+            "pitch": 70,
+            "start": 21360,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-92",
+            "pitch": 38,
+            "start": 21600,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-95",
+            "pitch": 42,
+            "start": 21600,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-102",
+            "pitch": 70,
+            "start": 21600,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-103",
+            "pitch": 70,
+            "start": 21840,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-91",
+            "pitch": 36,
+            "start": 22080,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-96",
+            "pitch": 42,
+            "start": 22080,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-99",
+            "pitch": 51,
+            "start": 22080,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-104",
+            "pitch": 70,
+            "start": 22080,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-105",
+            "pitch": 70,
+            "start": 22320,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-93",
+            "pitch": 38,
+            "start": 22560,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-97",
+            "pitch": 42,
+            "start": 22560,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-106",
+            "pitch": 70,
+            "start": 22560,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-107",
+            "pitch": 70,
+            "start": 22800,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-108",
+            "pitch": 36,
+            "start": 23040,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-112",
+            "pitch": 42,
+            "start": 23040,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-116",
+            "pitch": 51,
+            "start": 23040,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-118",
+            "pitch": 70,
+            "start": 23040,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-119",
+            "pitch": 70,
+            "start": 23280,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-110",
+            "pitch": 38,
+            "start": 23520,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-113",
+            "pitch": 42,
+            "start": 23520,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-120",
+            "pitch": 70,
+            "start": 23520,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-121",
+            "pitch": 70,
+            "start": 23760,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-109",
+            "pitch": 36,
+            "start": 24000,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-114",
+            "pitch": 42,
+            "start": 24000,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-117",
+            "pitch": 51,
+            "start": 24000,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-122",
+            "pitch": 70,
+            "start": 24000,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-123",
+            "pitch": 70,
+            "start": 24240,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-111",
+            "pitch": 38,
+            "start": 24480,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-115",
+            "pitch": 42,
+            "start": 24480,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-124",
+            "pitch": 70,
+            "start": 24480,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-125",
+            "pitch": 70,
+            "start": 24720,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-126",
+            "pitch": 36,
+            "start": 24960,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-130",
+            "pitch": 42,
+            "start": 24960,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-134",
+            "pitch": 51,
+            "start": 24960,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-136",
+            "pitch": 70,
+            "start": 24960,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-137",
+            "pitch": 70,
+            "start": 25200,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-128",
+            "pitch": 38,
+            "start": 25440,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-131",
+            "pitch": 42,
+            "start": 25440,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-138",
+            "pitch": 70,
+            "start": 25440,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-139",
+            "pitch": 70,
+            "start": 25680,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-127",
+            "pitch": 36,
+            "start": 25920,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-132",
+            "pitch": 42,
+            "start": 25920,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-135",
+            "pitch": 51,
+            "start": 25920,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-140",
+            "pitch": 70,
+            "start": 25920,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-141",
+            "pitch": 70,
+            "start": 26160,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-129",
+            "pitch": 38,
+            "start": 26400,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-133",
+            "pitch": 42,
+            "start": 26400,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-142",
+            "pitch": 70,
+            "start": 26400,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s6-143",
+            "pitch": 70,
+            "start": 26640,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-0",
+            "pitch": 36,
+            "start": 26880,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-4",
+            "pitch": 42,
+            "start": 26880,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-8",
+            "pitch": 51,
+            "start": 26880,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-10",
+            "pitch": 70,
+            "start": 26880,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-11",
+            "pitch": 70,
+            "start": 27120,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-2",
+            "pitch": 38,
+            "start": 27360,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-5",
+            "pitch": 42,
+            "start": 27360,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-12",
+            "pitch": 70,
+            "start": 27360,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-13",
+            "pitch": 70,
+            "start": 27600,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-1",
+            "pitch": 36,
+            "start": 27840,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-6",
+            "pitch": 42,
+            "start": 27840,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-9",
+            "pitch": 51,
+            "start": 27840,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-14",
+            "pitch": 70,
+            "start": 27840,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-15",
+            "pitch": 70,
+            "start": 28080,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-3",
+            "pitch": 38,
+            "start": 28320,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-7",
+            "pitch": 42,
+            "start": 28320,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-16",
+            "pitch": 70,
+            "start": 28320,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-17",
+            "pitch": 70,
+            "start": 28560,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-18",
+            "pitch": 36,
+            "start": 28800,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-22",
+            "pitch": 42,
+            "start": 28800,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-26",
+            "pitch": 51,
+            "start": 28800,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-28",
+            "pitch": 70,
+            "start": 28800,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-29",
+            "pitch": 70,
+            "start": 29040,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-20",
+            "pitch": 38,
+            "start": 29280,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-23",
+            "pitch": 42,
+            "start": 29280,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-30",
+            "pitch": 70,
+            "start": 29280,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-31",
+            "pitch": 70,
+            "start": 29520,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-19",
+            "pitch": 36,
+            "start": 29760,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-24",
+            "pitch": 42,
+            "start": 29760,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-27",
+            "pitch": 51,
+            "start": 29760,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-32",
+            "pitch": 70,
+            "start": 29760,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-33",
+            "pitch": 70,
+            "start": 30000,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-21",
+            "pitch": 38,
+            "start": 30240,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-25",
+            "pitch": 42,
+            "start": 30240,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-34",
+            "pitch": 70,
+            "start": 30240,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-35",
+            "pitch": 70,
+            "start": 30480,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-36",
+            "pitch": 36,
+            "start": 30720,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-40",
+            "pitch": 42,
+            "start": 30720,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-44",
+            "pitch": 51,
+            "start": 30720,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-46",
+            "pitch": 70,
+            "start": 30720,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-47",
+            "pitch": 70,
+            "start": 30960,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-38",
+            "pitch": 38,
+            "start": 31200,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-41",
+            "pitch": 42,
+            "start": 31200,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-48",
+            "pitch": 70,
+            "start": 31200,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-49",
+            "pitch": 70,
+            "start": 31440,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-37",
+            "pitch": 36,
+            "start": 31680,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-42",
+            "pitch": 42,
+            "start": 31680,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-45",
+            "pitch": 51,
+            "start": 31680,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-50",
+            "pitch": 70,
+            "start": 31680,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-51",
+            "pitch": 70,
+            "start": 31920,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-39",
+            "pitch": 38,
+            "start": 32160,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-43",
+            "pitch": 42,
+            "start": 32160,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-52",
+            "pitch": 70,
+            "start": 32160,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-53",
+            "pitch": 70,
+            "start": 32400,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-54",
+            "pitch": 36,
+            "start": 32640,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-58",
+            "pitch": 42,
+            "start": 32640,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-62",
+            "pitch": 51,
+            "start": 32640,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-64",
+            "pitch": 70,
+            "start": 32640,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-65",
+            "pitch": 70,
+            "start": 32880,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-56",
+            "pitch": 38,
+            "start": 33120,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-59",
+            "pitch": 42,
+            "start": 33120,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-66",
+            "pitch": 70,
+            "start": 33120,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-67",
+            "pitch": 70,
+            "start": 33360,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-55",
+            "pitch": 36,
+            "start": 33600,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-60",
+            "pitch": 42,
+            "start": 33600,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-63",
+            "pitch": 51,
+            "start": 33600,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-68",
+            "pitch": 70,
+            "start": 33600,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-69",
+            "pitch": 70,
+            "start": 33840,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-57",
+            "pitch": 38,
+            "start": 34080,
+            "duration": 120,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-61",
+            "pitch": 42,
+            "start": 34080,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-70",
+            "pitch": 70,
+            "start": 34080,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-72",
+            "pitch": 38,
+            "start": 34080,
+            "duration": 96,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "fill"
+          },
+          {
+            "id": "perc-s14-73",
+            "pitch": 38,
+            "start": 34200,
+            "duration": 96,
+            "velocity": 36,
+            "articulation": "staccato",
+            "label": "fill"
+          },
+          {
+            "id": "perc-s14-71",
+            "pitch": 70,
+            "start": 34320,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-74",
+            "pitch": 38,
+            "start": 34320,
+            "duration": 96,
+            "velocity": 42,
+            "articulation": "staccato",
+            "label": "fill"
+          },
+          {
+            "id": "perc-s14-76",
+            "pitch": 47,
+            "start": 34320,
+            "duration": 120,
+            "velocity": 52,
+            "articulation": "staccato",
+            "label": "fill"
+          },
+          {
+            "id": "perc-s14-75",
+            "pitch": 38,
+            "start": 34440,
+            "duration": 96,
+            "velocity": 47,
+            "articulation": "staccato",
+            "label": "fill"
+          },
+          {
+            "id": "perc-s14-77",
+            "pitch": 49,
+            "start": 34560,
+            "duration": 480,
+            "velocity": 74,
+            "articulation": "accent",
+            "label": "fill-crash"
+          },
+          {
+            "id": "perc-s14-78",
+            "pitch": 36,
+            "start": 34560,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-82",
+            "pitch": 42,
+            "start": 34560,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-86",
+            "pitch": 51,
+            "start": 34560,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-88",
+            "pitch": 70,
+            "start": 34560,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-89",
+            "pitch": 70,
+            "start": 34800,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-80",
+            "pitch": 38,
+            "start": 35040,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-83",
+            "pitch": 42,
+            "start": 35040,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-90",
+            "pitch": 70,
+            "start": 35040,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-91",
+            "pitch": 70,
+            "start": 35280,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-79",
+            "pitch": 36,
+            "start": 35520,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-84",
+            "pitch": 42,
+            "start": 35520,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-87",
+            "pitch": 51,
+            "start": 35520,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-92",
+            "pitch": 70,
+            "start": 35520,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-93",
+            "pitch": 70,
+            "start": 35760,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-81",
+            "pitch": 38,
+            "start": 36000,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-85",
+            "pitch": 42,
+            "start": 36000,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-94",
+            "pitch": 70,
+            "start": 36000,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-95",
+            "pitch": 70,
+            "start": 36240,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-96",
+            "pitch": 36,
+            "start": 36480,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-100",
+            "pitch": 42,
+            "start": 36480,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-104",
+            "pitch": 51,
+            "start": 36480,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-106",
+            "pitch": 70,
+            "start": 36480,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-107",
+            "pitch": 70,
+            "start": 36720,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-98",
+            "pitch": 38,
+            "start": 36960,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-101",
+            "pitch": 42,
+            "start": 36960,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-108",
+            "pitch": 70,
+            "start": 36960,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-109",
+            "pitch": 70,
+            "start": 37200,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-97",
+            "pitch": 36,
+            "start": 37440,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-102",
+            "pitch": 42,
+            "start": 37440,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-105",
+            "pitch": 51,
+            "start": 37440,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-110",
+            "pitch": 70,
+            "start": 37440,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-111",
+            "pitch": 70,
+            "start": 37680,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-99",
+            "pitch": 38,
+            "start": 37920,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-103",
+            "pitch": 42,
+            "start": 37920,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-112",
+            "pitch": 70,
+            "start": 37920,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-113",
+            "pitch": 70,
+            "start": 38160,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-114",
+            "pitch": 36,
+            "start": 38400,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-118",
+            "pitch": 42,
+            "start": 38400,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-122",
+            "pitch": 51,
+            "start": 38400,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-124",
+            "pitch": 70,
+            "start": 38400,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-125",
+            "pitch": 70,
+            "start": 38640,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-116",
+            "pitch": 38,
+            "start": 38880,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-119",
+            "pitch": 42,
+            "start": 38880,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-126",
+            "pitch": 70,
+            "start": 38880,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-127",
+            "pitch": 70,
+            "start": 39120,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-115",
+            "pitch": 36,
+            "start": 39360,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-120",
+            "pitch": 42,
+            "start": 39360,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-123",
+            "pitch": 51,
+            "start": 39360,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-128",
+            "pitch": 70,
+            "start": 39360,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-129",
+            "pitch": 70,
+            "start": 39600,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-117",
+            "pitch": 38,
+            "start": 39840,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-121",
+            "pitch": 42,
+            "start": 39840,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-130",
+            "pitch": 70,
+            "start": 39840,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-131",
+            "pitch": 70,
+            "start": 40080,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-132",
+            "pitch": 36,
+            "start": 40320,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-136",
+            "pitch": 42,
+            "start": 40320,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-140",
+            "pitch": 51,
+            "start": 40320,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-142",
+            "pitch": 70,
+            "start": 40320,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-143",
+            "pitch": 70,
+            "start": 40560,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-134",
+            "pitch": 38,
+            "start": 40800,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-137",
+            "pitch": 42,
+            "start": 40800,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-144",
+            "pitch": 70,
+            "start": 40800,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-145",
+            "pitch": 70,
+            "start": 41040,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-133",
+            "pitch": 36,
+            "start": 41280,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-138",
+            "pitch": 42,
+            "start": 41280,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-141",
+            "pitch": 51,
+            "start": 41280,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-146",
+            "pitch": 70,
+            "start": 41280,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-147",
+            "pitch": 70,
+            "start": 41520,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-135",
+            "pitch": 38,
+            "start": 41760,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-139",
+            "pitch": 42,
+            "start": 41760,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-148",
+            "pitch": 70,
+            "start": 41760,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s14-149",
+            "pitch": 70,
+            "start": 42000,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-0",
+            "pitch": 36,
+            "start": 42240,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-4",
+            "pitch": 42,
+            "start": 42240,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-8",
+            "pitch": 51,
+            "start": 42240,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-10",
+            "pitch": 70,
+            "start": 42240,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-11",
+            "pitch": 70,
+            "start": 42480,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-2",
+            "pitch": 38,
+            "start": 42720,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-5",
+            "pitch": 42,
+            "start": 42720,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-12",
+            "pitch": 70,
+            "start": 42720,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-13",
+            "pitch": 70,
+            "start": 42960,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-1",
+            "pitch": 36,
+            "start": 43200,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-6",
+            "pitch": 42,
+            "start": 43200,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-9",
+            "pitch": 51,
+            "start": 43200,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-14",
+            "pitch": 70,
+            "start": 43200,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-15",
+            "pitch": 70,
+            "start": 43440,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-3",
+            "pitch": 38,
+            "start": 43680,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-7",
+            "pitch": 42,
+            "start": 43680,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-16",
+            "pitch": 70,
+            "start": 43680,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-17",
+            "pitch": 70,
+            "start": 43920,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-18",
+            "pitch": 36,
+            "start": 44160,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-22",
+            "pitch": 42,
+            "start": 44160,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-26",
+            "pitch": 51,
+            "start": 44160,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-28",
+            "pitch": 70,
+            "start": 44160,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-29",
+            "pitch": 70,
+            "start": 44400,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-20",
+            "pitch": 38,
+            "start": 44640,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-23",
+            "pitch": 42,
+            "start": 44640,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-30",
+            "pitch": 70,
+            "start": 44640,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-31",
+            "pitch": 70,
+            "start": 44880,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-19",
+            "pitch": 36,
+            "start": 45120,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-24",
+            "pitch": 42,
+            "start": 45120,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-27",
+            "pitch": 51,
+            "start": 45120,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-32",
+            "pitch": 70,
+            "start": 45120,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-33",
+            "pitch": 70,
+            "start": 45360,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-21",
+            "pitch": 38,
+            "start": 45600,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-25",
+            "pitch": 42,
+            "start": 45600,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-34",
+            "pitch": 70,
+            "start": 45600,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-35",
+            "pitch": 70,
+            "start": 45840,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-36",
+            "pitch": 36,
+            "start": 46080,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-40",
+            "pitch": 42,
+            "start": 46080,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-44",
+            "pitch": 51,
+            "start": 46080,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-46",
+            "pitch": 70,
+            "start": 46080,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-47",
+            "pitch": 70,
+            "start": 46320,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-38",
+            "pitch": 38,
+            "start": 46560,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-41",
+            "pitch": 42,
+            "start": 46560,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-48",
+            "pitch": 70,
+            "start": 46560,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-49",
+            "pitch": 70,
+            "start": 46800,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-37",
+            "pitch": 36,
+            "start": 47040,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-42",
+            "pitch": 42,
+            "start": 47040,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-45",
+            "pitch": 51,
+            "start": 47040,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-50",
+            "pitch": 70,
+            "start": 47040,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-51",
+            "pitch": 70,
+            "start": 47280,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-39",
+            "pitch": 38,
+            "start": 47520,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-43",
+            "pitch": 42,
+            "start": 47520,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-52",
+            "pitch": 70,
+            "start": 47520,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-53",
+            "pitch": 70,
+            "start": 47760,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-54",
+            "pitch": 36,
+            "start": 48000,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-58",
+            "pitch": 42,
+            "start": 48000,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-62",
+            "pitch": 51,
+            "start": 48000,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-64",
+            "pitch": 70,
+            "start": 48000,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-65",
+            "pitch": 70,
+            "start": 48240,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-56",
+            "pitch": 38,
+            "start": 48480,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-59",
+            "pitch": 42,
+            "start": 48480,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-66",
+            "pitch": 70,
+            "start": 48480,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-67",
+            "pitch": 70,
+            "start": 48720,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-55",
+            "pitch": 36,
+            "start": 48960,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-60",
+            "pitch": 42,
+            "start": 48960,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-63",
+            "pitch": 51,
+            "start": 48960,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-68",
+            "pitch": 70,
+            "start": 48960,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-69",
+            "pitch": 70,
+            "start": 49200,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-57",
+            "pitch": 38,
+            "start": 49440,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-61",
+            "pitch": 42,
+            "start": 49440,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-70",
+            "pitch": 70,
+            "start": 49440,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-71",
+            "pitch": 70,
+            "start": 49680,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-72",
+            "pitch": 36,
+            "start": 49920,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-76",
+            "pitch": 42,
+            "start": 49920,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-80",
+            "pitch": 51,
+            "start": 49920,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-82",
+            "pitch": 70,
+            "start": 49920,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-83",
+            "pitch": 70,
+            "start": 50160,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-74",
+            "pitch": 38,
+            "start": 50400,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-77",
+            "pitch": 42,
+            "start": 50400,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-84",
+            "pitch": 70,
+            "start": 50400,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-85",
+            "pitch": 70,
+            "start": 50640,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-73",
+            "pitch": 36,
+            "start": 50880,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-78",
+            "pitch": 42,
+            "start": 50880,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-81",
+            "pitch": 51,
+            "start": 50880,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-86",
+            "pitch": 70,
+            "start": 50880,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-87",
+            "pitch": 70,
+            "start": 51120,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-75",
+            "pitch": 38,
+            "start": 51360,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-79",
+            "pitch": 42,
+            "start": 51360,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-88",
+            "pitch": 70,
+            "start": 51360,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-89",
+            "pitch": 70,
+            "start": 51600,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-90",
+            "pitch": 36,
+            "start": 51840,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-94",
+            "pitch": 42,
+            "start": 51840,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-98",
+            "pitch": 51,
+            "start": 51840,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-100",
+            "pitch": 70,
+            "start": 51840,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-101",
+            "pitch": 70,
+            "start": 52080,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-92",
+            "pitch": 38,
+            "start": 52320,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-95",
+            "pitch": 42,
+            "start": 52320,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-102",
+            "pitch": 70,
+            "start": 52320,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-103",
+            "pitch": 70,
+            "start": 52560,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-91",
+            "pitch": 36,
+            "start": 52800,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-96",
+            "pitch": 42,
+            "start": 52800,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-99",
+            "pitch": 51,
+            "start": 52800,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-104",
+            "pitch": 70,
+            "start": 52800,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-105",
+            "pitch": 70,
+            "start": 53040,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-93",
+            "pitch": 38,
+            "start": 53280,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-97",
+            "pitch": 42,
+            "start": 53280,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-106",
+            "pitch": 70,
+            "start": 53280,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-107",
+            "pitch": 70,
+            "start": 53520,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-108",
+            "pitch": 36,
+            "start": 53760,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-112",
+            "pitch": 42,
+            "start": 53760,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-116",
+            "pitch": 51,
+            "start": 53760,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-118",
+            "pitch": 70,
+            "start": 53760,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-119",
+            "pitch": 70,
+            "start": 54000,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-110",
+            "pitch": 38,
+            "start": 54240,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-113",
+            "pitch": 42,
+            "start": 54240,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-120",
+            "pitch": 70,
+            "start": 54240,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-121",
+            "pitch": 70,
+            "start": 54480,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-109",
+            "pitch": 36,
+            "start": 54720,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-114",
+            "pitch": 42,
+            "start": 54720,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-117",
+            "pitch": 51,
+            "start": 54720,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-122",
+            "pitch": 70,
+            "start": 54720,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-123",
+            "pitch": 70,
+            "start": 54960,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-111",
+            "pitch": 38,
+            "start": 55200,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-115",
+            "pitch": 42,
+            "start": 55200,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-124",
+            "pitch": 70,
+            "start": 55200,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-125",
+            "pitch": 70,
+            "start": 55440,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-126",
+            "pitch": 36,
+            "start": 55680,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-130",
+            "pitch": 42,
+            "start": 55680,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-134",
+            "pitch": 51,
+            "start": 55680,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-136",
+            "pitch": 70,
+            "start": 55680,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-137",
+            "pitch": 70,
+            "start": 55920,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-128",
+            "pitch": 38,
+            "start": 56160,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-131",
+            "pitch": 42,
+            "start": 56160,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-138",
+            "pitch": 70,
+            "start": 56160,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-139",
+            "pitch": 70,
+            "start": 56400,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-127",
+            "pitch": 36,
+            "start": 56640,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-132",
+            "pitch": 42,
+            "start": 56640,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-135",
+            "pitch": 51,
+            "start": 56640,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-140",
+            "pitch": 70,
+            "start": 56640,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-141",
+            "pitch": 70,
+            "start": 56880,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-129",
+            "pitch": 38,
+            "start": 57120,
+            "duration": 120,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-133",
+            "pitch": 42,
+            "start": 57120,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-142",
+            "pitch": 70,
+            "start": 57120,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-144",
+            "pitch": 38,
+            "start": 57120,
+            "duration": 96,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "fill"
+          },
+          {
+            "id": "perc-s22-145",
+            "pitch": 38,
+            "start": 57240,
+            "duration": 96,
+            "velocity": 36,
+            "articulation": "staccato",
+            "label": "fill"
+          },
+          {
+            "id": "perc-s22-143",
+            "pitch": 70,
+            "start": 57360,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-146",
+            "pitch": 38,
+            "start": 57360,
+            "duration": 96,
+            "velocity": 42,
+            "articulation": "staccato",
+            "label": "fill"
+          },
+          {
+            "id": "perc-s22-148",
+            "pitch": 47,
+            "start": 57360,
+            "duration": 120,
+            "velocity": 52,
+            "articulation": "staccato",
+            "label": "fill"
+          },
+          {
+            "id": "perc-s22-147",
+            "pitch": 38,
+            "start": 57480,
+            "duration": 96,
+            "velocity": 47,
+            "articulation": "staccato",
+            "label": "fill"
+          },
+          {
+            "id": "perc-s22-149",
+            "pitch": 49,
+            "start": 57600,
+            "duration": 480,
+            "velocity": 74,
+            "articulation": "accent",
+            "label": "fill-crash"
+          },
+          {
+            "id": "perc-s22-150",
+            "pitch": 36,
+            "start": 57600,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-154",
+            "pitch": 42,
+            "start": 57600,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-158",
+            "pitch": 51,
+            "start": 57600,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-160",
+            "pitch": 70,
+            "start": 57600,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-161",
+            "pitch": 70,
+            "start": 57840,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-152",
+            "pitch": 38,
+            "start": 58080,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-155",
+            "pitch": 42,
+            "start": 58080,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-162",
+            "pitch": 70,
+            "start": 58080,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-163",
+            "pitch": 70,
+            "start": 58320,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-151",
+            "pitch": 36,
+            "start": 58560,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-156",
+            "pitch": 42,
+            "start": 58560,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-159",
+            "pitch": 51,
+            "start": 58560,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-164",
+            "pitch": 70,
+            "start": 58560,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-165",
+            "pitch": 70,
+            "start": 58800,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-153",
+            "pitch": 38,
+            "start": 59040,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-157",
+            "pitch": 42,
+            "start": 59040,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-166",
+            "pitch": 70,
+            "start": 59040,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-167",
+            "pitch": 70,
+            "start": 59280,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-168",
+            "pitch": 36,
+            "start": 59520,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-172",
+            "pitch": 42,
+            "start": 59520,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-176",
+            "pitch": 51,
+            "start": 59520,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-178",
+            "pitch": 70,
+            "start": 59520,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-179",
+            "pitch": 70,
+            "start": 59760,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-170",
+            "pitch": 38,
+            "start": 60000,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-173",
+            "pitch": 42,
+            "start": 60000,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-180",
+            "pitch": 70,
+            "start": 60000,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-181",
+            "pitch": 70,
+            "start": 60240,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-169",
+            "pitch": 36,
+            "start": 60480,
+            "duration": 120,
+            "velocity": 64,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-174",
+            "pitch": 42,
+            "start": 60480,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-177",
+            "pitch": 51,
+            "start": 60480,
+            "duration": 120,
+            "velocity": 34,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-182",
+            "pitch": 70,
+            "start": 60480,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-183",
+            "pitch": 70,
+            "start": 60720,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-171",
+            "pitch": 38,
+            "start": 60960,
+            "duration": 240,
+            "velocity": 48,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-175",
+            "pitch": 42,
+            "start": 60960,
+            "duration": 84,
+            "velocity": 31,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-184",
+            "pitch": 70,
+            "start": 60960,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          },
+          {
+            "id": "perc-s22-185",
+            "pitch": 70,
+            "start": 61200,
+            "duration": 72,
+            "velocity": 30,
+            "articulation": "staccato",
+            "label": "drum"
+          }
+        ],
+        "volume": 0.8,
+        "pan": 0.04,
+        "layerId": "percussion"
+      }
+    ],
+    "sections": [
+      {
+        "id": "intro-1",
+        "kind": "intro",
+        "label": "Intro",
+        "startBar": 0,
+        "barCount": 6,
+        "intensity": 0.40249999999999997,
+        "variant": "opening"
+      },
+      {
+        "id": "A-2",
+        "kind": "A",
+        "label": "A",
+        "startBar": 6,
+        "barCount": 8,
+        "intensity": 0.49849999999999994,
+        "variant": "statement"
+      },
+      {
+        "id": "B-3",
+        "kind": "B",
+        "label": "B",
+        "startBar": 14,
+        "barCount": 8,
+        "intensity": 0.4685,
+        "variant": "contrast"
+      },
+      {
+        "id": "A2-4",
+        "kind": "A2",
+        "label": "A′",
+        "startBar": 22,
+        "barCount": 10,
+        "intensity": 0.6775,
+        "variant": "varied"
+      }
+    ],
+    "harmony": [
+      {
+        "start": 0,
+        "duration": 3840,
+        "chord": {
+          "rootPc": 6,
+          "quality": "maj",
+          "label": "F#",
+          "tones": [
+            54,
+            70,
+            73
+          ],
+          "bassPc": 6
+        },
+        "sectionId": "intro-1"
+      },
+      {
+        "start": 3840,
+        "duration": 3840,
+        "chord": {
+          "rootPc": 10,
+          "quality": "min7",
+          "label": "A#m7",
+          "tones": [
+            58,
+            73,
+            77
+          ],
+          "bassPc": 10
+        },
+        "sectionId": "intro-1"
+      },
+      {
+        "start": 7680,
+        "duration": 3840,
+        "chord": {
+          "rootPc": 11,
+          "quality": "maj",
+          "label": "B",
+          "tones": [
+            59,
+            75,
+            78
+          ],
+          "bassPc": 11
+        },
+        "sectionId": "intro-1"
+      },
+      {
+        "start": 11520,
+        "duration": 3840,
+        "chord": {
+          "rootPc": 6,
+          "quality": "maj",
+          "label": "F#",
+          "tones": [
+            58,
+            61,
+            70
+          ],
+          "bassPc": 10
+        },
+        "sectionId": "A-2"
+      },
+      {
+        "start": 15360,
+        "duration": 3840,
+        "chord": {
+          "rootPc": 1,
+          "quality": "maj",
+          "label": "C#",
+          "tones": [
+            61,
+            65,
+            68
+          ],
+          "bassPc": 1
+        },
+        "sectionId": "A-2"
+      },
+      {
+        "start": 19200,
+        "duration": 3840,
+        "chord": {
+          "rootPc": 1,
+          "quality": "dom7",
+          "label": "C#7",
+          "tones": [
+            61,
+            65,
+            68
+          ],
+          "bassPc": 1
+        },
+        "sectionId": "A-2"
+      },
+      {
+        "start": 23040,
+        "duration": 3840,
+        "chord": {
+          "rootPc": 6,
+          "quality": "maj",
+          "label": "F#",
+          "tones": [
+            61,
+            66,
+            70
+          ],
+          "bassPc": 1
+        },
+        "sectionId": "A-2"
+      },
+      {
+        "start": 26880,
+        "duration": 3840,
+        "chord": {
+          "rootPc": 6,
+          "quality": "maj",
+          "label": "F#",
+          "tones": [
+            66,
+            70,
+            73
+          ],
+          "bassPc": 6
+        },
+        "sectionId": "B-3"
+      },
+      {
+        "start": 30720,
+        "duration": 3840,
+        "chord": {
+          "rootPc": 11,
+          "quality": "maj",
+          "label": "B",
+          "tones": [
+            71,
+            75,
+            78
+          ],
+          "bassPc": 11
+        },
+        "sectionId": "B-3"
+      },
+      {
+        "start": 34560,
+        "duration": 3840,
+        "chord": {
+          "rootPc": 1,
+          "quality": "dom7",
+          "label": "C#7",
+          "tones": [
+            73,
+            77
+          ],
+          "bassPc": 1
+        },
+        "sectionId": "B-3"
+      },
+      {
+        "start": 38400,
+        "duration": 3840,
+        "chord": {
+          "rootPc": 6,
+          "quality": "maj",
+          "label": "F#",
+          "tones": [
+            78
+          ],
+          "bassPc": 6
+        },
+        "sectionId": "B-3"
+      },
+      {
+        "start": 42240,
+        "duration": 3840,
+        "chord": {
+          "rootPc": 6,
+          "quality": "maj",
+          "label": "F#",
+          "tones": [
+            73,
+            78
+          ],
+          "bassPc": 1
+        },
+        "sectionId": "A2-4"
+      },
+      {
+        "start": 46080,
+        "duration": 3840,
+        "chord": {
+          "rootPc": 11,
+          "quality": "maj",
+          "label": "B",
+          "tones": [
+            75,
+            78
+          ],
+          "bassPc": 3
+        },
+        "sectionId": "A2-4"
+      },
+      {
+        "start": 49920,
+        "duration": 3840,
+        "chord": {
+          "rootPc": 1,
+          "quality": "maj",
+          "label": "C#",
+          "tones": [
+            77
+          ],
+          "bassPc": 5
+        },
+        "sectionId": "A2-4"
+      },
+      {
+        "start": 53760,
+        "duration": 3840,
+        "chord": {
+          "rootPc": 6,
+          "quality": "maj",
+          "label": "F#",
+          "tones": [
+            78
+          ],
+          "bassPc": 6
+        },
+        "sectionId": "A2-4"
+      },
+      {
+        "start": 57600,
+        "duration": 3840,
+        "chord": {
+          "rootPc": 6,
+          "quality": "maj",
+          "label": "F#",
+          "tones": [
+            73,
+            78
+          ],
+          "bassPc": 1
+        },
+        "sectionId": "A2-4"
+      }
+    ],
+    "loop": {
+      "startTick": 11520,
+      "endTick": 61440,
+      "introEndTick": 11520
+    },
+    "motifs": [
+      {
+        "id": "m641048",
+        "name": "primary",
+        "anchorPitch": 68,
+        "notes": [
+          {
+            "pitchOffset": 0,
+            "start": 0,
+            "duration": 240
+          },
+          {
+            "pitchOffset": 2,
+            "start": 240,
+            "duration": 840
+          },
+          {
+            "pitchOffset": 2,
+            "start": 1080,
+            "duration": 120
+          },
+          {
+            "pitchOffset": 5,
+            "start": 1200,
+            "duration": 720
+          },
+          {
+            "pitchOffset": 3,
+            "start": 1920,
+            "duration": 360
+          },
+          {
+            "pitchOffset": 5,
+            "start": 2280,
+            "duration": 960
+          },
+          {
+            "pitchOffset": 5,
+            "start": 3240,
+            "duration": 360
+          }
+        ],
+        "transformations": [
+          "generated"
+        ]
+      },
+      {
+        "id": "m690811",
+        "name": "contrast",
+        "anchorPitch": 65,
+        "notes": [
+          {
+            "pitchOffset": 0,
+            "start": 0,
+            "duration": 720
+          },
+          {
+            "pitchOffset": 0,
+            "start": 720,
+            "duration": 240
+          },
+          {
+            "pitchOffset": 1,
+            "start": 960,
+            "duration": 960
+          },
+          {
+            "pitchOffset": 3,
+            "start": 1920,
+            "duration": 120
+          },
+          {
+            "pitchOffset": 1,
+            "start": 2040,
+            "duration": 360
+          },
+          {
+            "pitchOffset": 0,
+            "start": 2400,
+            "duration": 1200
+          }
+        ],
+        "transformations": [
+          "generated"
+        ]
+      }
+    ],
+    "totalTicks": 61440,
+    "durationSec": 96
+  }
+}

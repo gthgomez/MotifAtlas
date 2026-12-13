@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Motif Atlas · Reliquary soundboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10262b;color:#f4fbf8;font:1rem/1.5 system-ui,sans-serif}
+main{margin:7vh auto;width:min(880px,92%)}
+header,footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+h1{margin:0 0 8px;letter-spacing:-.04em;line-height:1.25;font-size:clamp(1.9rem,4vw,2.8rem)}
+p{color:#bfd6d4}
+small{color:#83e0c5;letter-spacing:.12em;font-weight:700}
+button{padding:15px 20px;background:#214347;color:#f7fbfb;border:1px solid #315558;cursor:pointer;border-radius:10px;font:inherit;text-align:left;display:flex;align-items:center;gap:16px}
+button:hover,button[data-active]{background:#135f50;border-color:#9cdfba}
+button:disabled{opacity:.64;cursor:auto}button:focus-visible{outline:3px solid #ffd680;outline-offset:2px}
+#start{background:#9df3c9;color:#19332c;font-weight:650}
+#keys{display:grid;gap:11px;grid-template-columns:repeat(auto-fit,minmax(min(222px,100%),1fr));margin:28px 0}
+#keys button{min-height:62px;text-transform:capitalize}
+footer{background:#162f34;border-radius:12px;padding:18px 22px}
+output{color:#aaf1d9}meter{width:200px}
+</style></head>
+<body><main><small>MOTIF ATLAS &nbsp; / &nbsp; WEB AUDIO</small>
+<header><h1>Reliquary soundboard</h1><button type="button" id="start">Enable sound</button></header>
+<p>Play an event to hear its exported WAV file. Up to four sounds can overlap.</p>
+<section aria-label="Game events" id="keys"></section>
+<footer><output id="status" aria-live="polite">Audio is off</output><meter max=".25" value="0" aria-label="Peak signal"></meter><button id="stop" disabled>Stop</button></footer>
+</main><script type="module" src="soundboard.js"></script></body></html>

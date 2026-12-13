@@ -1,0 +1,312 @@
+.atlas-game {
+  --ag-ink: #152f35;
+  --ag-muted: #4e6267;
+  --ag-edge: #d8e3df;
+  --ag-green: #16635c;
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--ag-edge);
+  border-radius: 18px;
+  color-scheme: light;
+  color: var(--ag-ink);
+  background: #fbfcf9;
+  font:
+    400 14px/1.45 'Segoe UI',
+    system-ui,
+    sans-serif;
+  text-align: left;
+  letter-spacing: normal;
+}
+.atlas-game *,
+.atlas-game *::before,
+.atlas-game *::after {
+  box-sizing: border-box;
+}
+.atlas-game .ag-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 20px;
+}
+.atlas-game .ag-caption {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.atlas-game .ag-title {
+  font-size: 21px;
+  font-weight: 680;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.atlas-game .ag-track {
+  font-size: 13px;
+  color: var(--ag-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.atlas-game button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 0;
+  min-height: 42px;
+  margin: 0;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--ag-edge);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ag-ink);
+  box-shadow: none;
+  font:
+    600 14px/1.2 'Segoe UI',
+    system-ui,
+    sans-serif;
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.atlas-game button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.atlas-game button:focus-visible,
+.atlas-game canvas:focus-visible {
+  outline: 3px solid #1477c1;
+  outline-offset: -3px;
+}
+.atlas-game .ag-start {
+  flex: none;
+  background: var(--ag-green);
+  border-color: transparent;
+  color: #fff;
+  padding: 10px 17px;
+}
+.atlas-game .ag-start:hover {
+  background: #0a4b47;
+}
+.atlas-game .ag-start::before {
+  content: '';
+  width: 11px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.atlas-game:is([data-phase='running'], [data-phase='loading']) .ag-start::before {
+  clip-path: inset(1px 0 round 2px);
+}
+.atlas-game .ag-world {
+  position: relative;
+  isolation: isolate;
+}
+.atlas-game .ag-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  border: none;
+  image-rendering: pixelated;
+  touch-action: manipulation;
+  cursor: crosshair;
+}
+.atlas-game .ag-badge,
+.atlas-game .ag-score,
+.atlas-game .ag-move {
+  position: absolute;
+  border: 1px solid #ffffff54;
+  color: #fff;
+  background: #0c253ce6;
+  box-shadow: 0 2px 6px #10283324;
+  user-select: none;
+}
+.atlas-game .ag-badge,
+.atlas-game .ag-score {
+  top: 12px;
+  padding: 5px 11px;
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 650;
+  border-radius: 16px;
+  pointer-events: none;
+}
+.atlas-game .ag-badge {
+  left: 13px;
+}
+.atlas-game .ag-score {
+  right: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.atlas-game .ag-score::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 9px;
+  background: #ffe488;
+  box-shadow: inset -2px -2px #ef9e38;
+  transform: rotate(45deg);
+}
+.atlas-game .ag-move {
+  bottom: 8px;
+  left: 12px;
+  width: 52px;
+  font-size: 22px;
+  padding: 4px 12px;
+  touch-action: none;
+}
+.atlas-game .ag-move:last-child {
+  right: 12px;
+  left: auto;
+}
+.atlas-game .ag-move:enabled:hover {
+  background: #162643;
+}
+.atlas-game .ag-move:enabled:active {
+  background: var(--ag-green);
+}
+.atlas-game .ag-zones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 16px 18px 13px;
+  gap: 8px;
+}
+.atlas-game .ag-zone {
+  padding: 7px 3px;
+}
+.atlas-game .ag-zone::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ag-dot);
+}
+.atlas-game .ag-zone[data-zone='explore'] {
+  --ag-dot: #38a47d;
+}
+.atlas-game .ag-zone[data-zone='danger'] {
+  --ag-dot: #e79529;
+}
+.atlas-game .ag-zone[data-zone='combat'] {
+  --ag-dot: #dc514a;
+}
+.atlas-game .ag-zone[data-zone='night'] {
+  --ag-dot: #8c8ad6;
+}
+.atlas-game .ag-zone:enabled:hover {
+  border-color: var(--ag-green);
+}
+.atlas-game .ag-zone[aria-pressed='true'] {
+  background: #e2f1ed;
+  color: #11574f;
+  border-color: #67a69c;
+}
+.atlas-game .ag-zone[data-pending='true'] {
+  border: 1px dashed var(--ag-green);
+}
+.atlas-game .ag-mixer {
+  padding: 2px 20px 14px;
+  display: flex;
+  gap: 19px;
+  align-items: center;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--ag-muted);
+}
+.atlas-game .ag-lane {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.atlas-game .ag-meter,
+.atlas-game .ag-level {
+  display: block;
+  flex: 1;
+  height: 6px;
+  border-radius: 4px;
+  background: #dce6e3;
+}
+.atlas-game .ag-level {
+  transform-origin: left;
+  transform: scaleX(0);
+  background: #178375;
+}
+.atlas-game .ag-pulse {
+  min-width: 58px;
+  font-variant-numeric: tabular-nums;
+}
+.atlas-game .ag-note {
+  padding: 11px 19px;
+  border-top: 1px solid var(--ag-edge);
+  font-size: 13px;
+  color: var(--ag-muted);
+  background: #f0f5f2;
+  overflow-wrap: anywhere;
+}
+.atlas-game[data-phase='error'] .ag-note {
+  background: #fff1ed;
+  color: #9a332a;
+}
+@container (max-width: 510px) {
+  .atlas-game .ag-top {
+    padding: 12px;
+  }
+  .atlas-game .ag-title {
+    font-size: 17px;
+  }
+  .atlas-game .ag-track {
+    font-size: 12px;
+  }
+  .atlas-game .ag-start {
+    padding: 8px 11px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .atlas-game .ag-zones {
+    gap: 5px;
+    padding: 12px 10px;
+  }
+  .atlas-game .ag-zone {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .atlas-game .ag-zone::before {
+    display: none;
+  }
+  .atlas-game .ag-note {
+    padding: 10px 12px;
+  }
+  .atlas-game .ag-mixer {
+    padding: 0 12px 13px;
+    gap: 11px;
+  }
+  .atlas-game .ag-lane {
+    display: grid;
+    gap: 4px;
+  }
+  .atlas-game .ag-move {
+    width: 46px;
+    bottom: 4px;
+  }
+}
+@container (max-width: 310px) {
+  .atlas-game .ag-zones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .atlas-game .ag-title {
+    font-size: 15px;
+  }
+  .atlas-game .ag-start::before {
+    display: none;
+  }
+}
