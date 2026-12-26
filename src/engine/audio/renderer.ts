@@ -158,6 +158,26 @@ export const layerGains = {
 } as const;
 export type Intensity = keyof typeof layerGains;
 
+const isTheme = (role: string) => role === 'lead' || role === 'counter';
+
+// Audio review only needs two buffers. Reuse the accompaniment buffer for
+// the additive mix so even 64 bars at 40 BPM fit the stem memory budget.
+export async function renderReviewMix(comp: Composition) {
+  const opts = { sampleRate: 22050, tailSec: 0 };
+  const tracks = comp.tracks.filter(t => t.volume > 0 && t.events.length);
+  if (!tracks.length) throw new Error('No audible layers. Check mute and solo settings.');
+  const theme = tracks.filter(t => isTheme(t.role));
+  const backing = tracks.filter(t => !isTheme(t.role));
+  if (!theme.length || !backing.length) return { mix: await render({ ...comp, tracks }, opts, true) };
+  const melody = await render({ ...comp, tracks: theme }, opts, true);
+  const mix = await render({ ...comp, tracks: backing }, opts, true);
+  mix.channels.forEach((channel, i) => {
+    const part = melody.channels[i]!;
+    for (let j = 0; j < channel.length; j++) channel[j]! += part[j]!;
+  });
+  return { mix, theme: melody };
+}
+
 export async function renderStems(
   comp: Composition,
   opts: RenderOptions & { targetLufs?: number } = {},
@@ -172,7 +192,7 @@ export async function renderStems(
     if (!track.volume || !track.events.length) continue;
     const role = track.role;
     const group =
-      role === 'lead' || role === 'counter'
+      isTheme(role)
         ? 'theme'
         : role === 'percussion' || (role === 'bass' && !hasRhythm)
           ? 'drive'

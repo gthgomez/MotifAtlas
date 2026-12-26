@@ -170,6 +170,8 @@ export interface GenerationSettings {
   orchestration?: 'studio';
   /** Optional expressive arrangement applied during generation. */
   arc?: 'surge' | 'resolve';
+  /** Bake coordinated phrasing into the written events. Defaults on for Concert. */
+  expressive?: boolean;
   /** Roll into the next battle phrase. Quiet tom turns are the fallback. */
   drumRolls?: boolean;
   soundPalette?: string;

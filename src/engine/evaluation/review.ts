@@ -35,6 +35,36 @@ export function reviewScore(score: Composition) {
   }
 
   const theme = score.meta.resolved.form === 'A-B-C-B' ? 'B' : 'A';
+  // Long written gates and repeated loud backbeats can hide inside a varied arrangement.
+  if (lead) {
+    const sustained = lead.events.find(e => e.duration >= 2 * bar &&
+      e.duration * 60 >= 6 * score.ppq * score.meta.resolved.tempo);
+    if (sustained) tips.push('Bar ' + (1 + Math.floor(sustained.start / bar)) +
+      ' holds the lead for at least six seconds. Listen for a static tone or pass it to another player.');
+  }
+  for (const track of tracks) {
+    if (track.role !== 'percussion' || track.instrumentId === 'timpani') continue;
+    const hits = new Set(track.events.filter(e => e.pitch === 38 && e.velocity >= 96).map(e => e.start));
+    const run = [...hits].find(tick => !hits.has(tick - bar) &&
+      Array.from({ length: 7 }, (_, i) => hits.has(tick + (i + 1) * bar)).every(Boolean));
+    if (run !== undefined) tips.push('Bar ' + (1 + Math.floor(run / bar)) +
+      ' starts eight bars of strong snare hits in the same spot. Try a lighter backbeat.');
+  }
+  for (const voice of [lead, counter]) {
+    if (!voice) continue;
+    const notes = [...voice.events].sort((a, b) => a.start - b.start);
+    let run = 1;
+    for (let i = 1; i < notes.length; i++) {
+      const a = notes[i - 1]!, b = notes[i]!;
+      const gap = b.start - (a.start + a.duration);
+      run = a.pitch === b.pitch && gap >= 0 && gap <= score.ppq ? run + 1 : 1;
+      if (run === 5) {
+        tips.push('Bar ' + (1 + Math.floor(notes[i - 4]!.start / bar)) + ' starts five repeats of one ' +
+          voice.role + ' pitch. Check whether a pause or a pitch change would help.');
+        break;
+      }
+    }
+  }
   const first = score.sections.find(s => s.kind === theme);
   if (first && lead) {
     const phrase = (s: Section) => lead.events.filter(e => e.start >= s.startBar * bar &&

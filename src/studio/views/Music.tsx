@@ -16,6 +16,7 @@ import {
 import {
   composeCue,
   reviewScore,
+  reviewAudio,
   createVariation,
   cueSettings,
   deriveSeed,
@@ -60,7 +61,7 @@ const take = (score: Composition, opts: Partial<Take> = {}): Take => ({
   mix: initMix(score),
   palette: 'style-default',
   rights: original(),
-  loop: !isSting(score.meta.resolved.sceneId),
+  loop: score.meta.resolved.form !== 'concert' && !isSting(score.meta.resolved.sceneId),
   dirty: false,
   ...opts,
 });
@@ -94,6 +95,18 @@ export function Music({ active, initial }: { active: boolean; initial?: Draft })
     [score, mix, palette, name]
   );
   const review = useMemo(() => reviewScore(sound), [sound]);
+  const [analysis, setAnalysis] = useState<{ source: Composition; flags: Awaited<ReturnType<typeof reviewAudio>> }>();
+  function listen() {
+    run('Rendering instrument groups for review', async () => {
+      if (player.state === 'playing') {
+        player.pause();
+        setTick(player.positionTick);
+        setPlaying(false);
+      }
+      const flags = await reviewAudio(sound);
+      setAnalysis({ source: sound, flags });
+    });
+  }
   const rev = revision({ kind: 'music', score: sound, loopBody: loop }, rights);
   rev.edit.loop = loop;
   const draft: Draft = { id: current.id, name, rev };
@@ -195,6 +208,15 @@ export function Music({ active, initial }: { active: boolean; initial?: Draft })
   function seek(n: number) {
     player.seekTick(n);
     setTick(player.positionTick);
+  }
+  function seekFlag(seconds: number) {
+    const target = Math.round(seconds * r.tempo * score.ppq / 60);
+    if (loop && target >= score.loop.endTick) {
+      player.setLoopEnabled(false);
+      patch({ loop: false });
+      message('Looping is off so you can hear the ending. WAV export now includes the full cue.');
+    }
+    seek(target);
   }
   function loadFile(file: File) {
     run('Opening score', async () => {
@@ -337,13 +359,21 @@ export function Music({ active, initial }: { active: boolean; initial?: Draft })
           </div>
         </div>
         <details className="panel">
-          <summary>Score review · {review.tips.length} suggestions</summary>
+          <summary>Score review · {review.tips.length} {review.tips.length === 1 ? 'suggestion' : 'suggestions'}</summary>
           <p>Section activity includes note length, velocity and track volume. Higher values mean more sustained sound.</p>
           <div className="row">
             {review.sections.map(s => <span key={s.bar}>{s.label} · bar {s.bar} · {s.parts} parts · {s.activity.toFixed(2)}</span>)}
           </div>
           {review.tips.length ? <ul>{review.tips.map(t => <li key={t}>{t}</li>)}</ul>
             : <p>No patterns flagged. Listen for how the melody returns.</p>}
+          <button onClick={listen}><AudioLines /> Analyze rendered audio</button>
+          <p>Pauses playback to check the full arrangement before limiting. Listen for possible masking, sharpness and fatigue.</p>
+          {analysis?.source === sound && (analysis.flags.length
+            ? <ul>{analysis.flags.map(f => <li key={f.kind}>
+                <button onClick={() => seekFlag(f.seconds)}>Bar {f.bar} · {clock(f.seconds)}</button>
+                {' '}{f.suggestion}
+              </li>)}</ul>
+            : <p>No sustained audio issues flagged.</p>)}
         </details>
         <div className="panel timeline">
           <PianoRoll

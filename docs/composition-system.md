@@ -40,3 +40,21 @@ Engine 1.1.0 coordinates every accompaniment/bass attack with active harmony, pr
 Run the [generation matrix and audio checks](verification.md) before auditioning a new arrangement. Compare the melody alone, the full score and the transition through the loop.
 
 Metrics describe pitch/interval distribution, motif reuse, onset independence, density, register, harmonic color and section activity. They are diagnostics, not a substitute for musical judgment. The matrix includes every style–mood pair with multiple seeds and exports. Representative samples should be auditioned for phrase direction, motif identity, chord clashes, balance and loop seams before being chosen for a game soundtrack.
+
+## A longer performance
+
+In Music, open **Structure options**, select **Concert** and generate 32–64 bars. At 80 BPM in 4/4, 64 bars take 3 minutes and 12 seconds before the release tail. Playback and WAV export start with looping off for a new Concert. The loop control still lets you audition the game loop separately.
+
+Try the same seed twice, once with **Expressive phrasing** turned off. The phrasing pass moves attacks and releases together inside a chord, keeps the chord, section and loop boundaries fixed, shapes dynamics over two bars and leaves room for breaths and bow changes. These changes travel in the notes, including in MIDI. The Web Audio instruments add breath, friction and evolving tone during playback. External MIDI instruments supply their own sound. Existing saved notes are preserved, though the flute, bowed ensemble, horns and electric piano can sound different when rendered again.
+
+The engine accepts `form: 'concert'` and `expressive: true | false`. Phrasing defaults on for Concert and off elsewhere. Other forms remain available for short cues. The Concert plan treats the opening key as major or minor for its cadences. It moves to the dominant major or relative major, then delays the return with a deceptive cadence and a suspension. The second voice takes the opening call, plays the departure and answers the reprise. A victory or defeat cue keeps its own ending. A forced sound palette can give both players the same sound.
+
+### Check what came through the mix
+
+**Score review** looks at written notes, including repeated pitches, long gates and persistent snare hits. Choose **Analyze rendered audio** for a separate offline Web Audio pass. Use the time buttons to compare the full mix with the melody alone. Repeat the check after changing a part.
+
+- `reviewAudio(score)` renders the full score in the browser at 22,050 Hz before limiting. It excludes the release tail.
+- `analyzeStems(score, mix, theme?)` also works in Node with PCM from `renderStems`. Use the additive mix and the theme at the same gain and start time, with matching channels and a sample rate of at least 20 kHz. Omitting the theme skips the masking check.
+- Each prompt points to the start of the longest qualifying passage of its kind. Masking estimates where the backing covers most of the theme’s energy in the same bands and ear. Sharpness checks for concentrated upper midrange energy. Both require at least one second. The fatigue prompt looks for twelve seconds with little level relief relative to the louder parts of that performance.
+
+A sustained climax can trigger a prompt intentionally. The theme group includes both melody players, so this check cannot isolate conflicts between those two voices. Listen to transitions, the stereo image and the exported master before deciding what to change.

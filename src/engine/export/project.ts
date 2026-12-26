@@ -1,3 +1,4 @@
+import { CONCERT, FORMS } from '../composition/structure';
 import { PPQ, PROJECT_SCHEMA_VERSION, type Composition } from '../core/types';
 import { INSTRUMENTS, PALETTE_IDS, STYLE_IDS, MOOD_IDS, SCENE_IDS } from '../profiles';
 import { SCALES } from '../theory/scales';
@@ -101,7 +102,7 @@ export function validateProjectFile(data: unknown): { valid: boolean; issues: st
   const c = obj.composition;
   if (!record(c) || !record(c.meta) || !record(c.meta.resolved) || !record(c.meta.settings)) return fail('composition metadata missing');
   const r = c.meta.resolved;
-  const forms = ['A-A2-B-A', 'A-B-A-C', 'Intro-A-B-A2', 'A-B-C-B'];
+  const forms = FORMS.map(f => f.id);
   if (!forms.includes(r.form)) return fail('unsupported form');
   if (!STYLE_IDS.includes(r.styleId) || !MOOD_IDS.includes(r.moodId) || !SCENE_IDS.includes(r.sceneId)) return fail('unknown style, mood or scene');
   if (!record(r.key) || !integer(r.key.rootPc, 0, 11) || !supported(SCALES, r.key.mode)) return fail('invalid key');
@@ -126,6 +127,8 @@ export function validateProjectFile(data: unknown): { valid: boolean; issues: st
   if (!integer(settings.bars, 8, 64) || (settings.form !== undefined && settings.form !== 'random' && !forms.includes(settings.form))) return fail('invalid generation structure');
   if (settings.timeSignature!==undefined && (!record(settings.timeSignature) || ![3, 4].includes(settings.timeSignature.beats) || settings.timeSignature.beatUnit !== 4)) return fail('invalid generation meter');
   if (settings.drumRolls!==undefined&&typeof settings.drumRolls!=='boolean')return fail('invalid drum roll setting');
+  if (settings.expressive !== undefined && typeof settings.expressive !== 'boolean') return fail('invalid phrasing setting');
+  if ((settings.form === CONCERT || r.form === CONCERT) && settings.bars < 32) return fail('Concert needs at least 32 bars');
   if (settings.arc !== undefined && settings.arc !== 'surge' && settings.arc !== 'resolve') return fail('invalid musical arc');
   if (settings.orchestration !== undefined && settings.orchestration !== 'studio') return fail('invalid orchestration');
   if (settings.soundPalette !== undefined && (typeof settings.soundPalette !== 'string' || (settings.soundPalette !== 'style-default' && !PALETTE_IDS.includes(settings.soundPalette)))) return fail('invalid generation palette');
@@ -163,6 +166,12 @@ export function validateProjectFile(data: unknown): { valid: boolean; issues: st
   for (const s of c.sections) if (!record(s) || typeof s.id !== 'string' || !['intro', 'A', 'A2', 'B', 'C', 'outro'].includes(s.kind) || typeof s.label !== 'string' || !integer(s.startBar, 0, 63) || !integer(s.barCount, 1, 64) || !real(s.intensity, 0, 1)) return fail('invalid section');
   if(new Set(c.sections.map((s:any)=>s.id)).size!==c.sections.length ||
      c.sections.reduce((total:number,s:any)=>total+s.barCount,0)*r.timeSignature.beats*c.ppq!==c.totalTicks)return fail('invalid section grid');
+  if (r.form === CONCERT) {
+    const length = c.totalTicks / (r.timeSignature.beats * c.ppq);
+    const kinds = FORMS.find(f => f.id === CONCERT)!.kinds;
+    if (!integer(length, 32, 64) || length % 4 || c.sections.length !== kinds.length ||
+      kinds.some((kind, i) => c.sections[i].kind !== kind)) return fail('invalid Concert structure');
+  }
   if (!Array.isArray(c.harmony) || !c.harmony.length || c.harmony.length > 1024) return fail('missing harmony');
   for (const h of c.harmony) {
     if (!record(h) || !record(h.chord) || !supported(CHORD_QUALITIES, h.chord.quality) || typeof h.chord.label !== 'string' || !integer(h.chord.bassPc, 0, 11) || typeof h.sectionId !== 'string') return fail('invalid chord metadata');

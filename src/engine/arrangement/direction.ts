@@ -4,9 +4,11 @@ import { INSTRUMENT_RANGES } from '../core/validation';
 import { harmonyAt } from '../composition/progression';
 import { isSting } from '../composition/scoring';
 
-/** A–B–A–C returns before its coda. Other supported forms return at the end. */
+/** Resolve the actual reprise, including a coda after the return. */
 export function returnIndex(score: Composition) {
-  return score.meta.resolved.form === 'A-B-A-C' ? 2 : score.sections.length - 1;
+  const last = score.sections.length - 1;
+  if (score.sections[last]?.kind === 'outro') return Math.max(0, last - 1);
+  return score.meta.resolved.form === 'A-B-A-C' ? 2 : last;
 }
 
 // Leave the first call and the cadence intact. Reflect a fragment of the
@@ -53,7 +55,7 @@ export function directScore(score: Composition) {
   const surge = arc === 'surge';
   const stop = score.totalTicks - (isSting(score.meta.resolved.sceneId) ? 2 * bar : 0);
   const sections = score.sections;
-  const destination = surge ? returnIndex(score) : sections.length - 1;
+  const destination = surge || sections[sections.length - 1]!.kind === 'outro' ? returnIndex(score) : sections.length - 1;
   const release = sections[destination]!.startBar * bar;
   const bridge = sections[destination - 1]!.startBar * bar;
   const coda = sections[destination + 1]?.startBar ?? Infinity;
@@ -70,8 +72,9 @@ export function directScore(score: Composition) {
       if (at < breath) e.duration = Math.min(e.duration, breath - at);
       else if (at < release) return false;
       if (backing && at < bar) return false;
-      if (surge && at >= bridge && at < (bridge + release) / 2 && (rhythm || t.role === 'counter')) return false;
-      if (!surge && at >= release && (rhythm || t.role === 'counter' || t.role === 'pad')) return false;
+      const support = rhythm || (t.role === 'counter' && !e.id.startsWith('answer-'));
+      if (surge && at >= bridge && at < (bridge + release) / 2 && support) return false;
+      if (!surge && at >= release && (support || t.role === 'pad')) return false;
       const phase = at / Math.max(1, release);
       const gain = surge
         ? at >= coda * bar ? 0.91 : at >= release ? 1.13 : at >= bridge ? 0.78 : 0.78 + 0.4 * phase
