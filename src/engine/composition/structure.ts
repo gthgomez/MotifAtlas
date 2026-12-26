@@ -16,11 +16,14 @@ export interface FormDef {
   weights: number[];
 }
 
+export const CONCERT = 'concert';
 export const FORMS: FormDef[] = [
   { id: 'A-A2-B-A', label: 'A–A′–B–A', kinds: ['A', 'A2', 'B', 'A'], weights: [1, 1, 1, 1] },
   { id: 'A-B-A-C', label: 'A–B–A–C', kinds: ['A', 'B', 'A', 'C'], weights: [1, 1, 1, 1] },
   { id: 'Intro-A-B-A2', label: 'Intro–A–B–A′', kinds: ['intro', 'A', 'B', 'A2'], weights: [0.5, 1, 1, 1] },
   { id: 'A-B-C-B', label: 'A–B–C–B', kinds: ['A', 'B', 'C', 'B'], weights: [1, 1, 1, 1] },
+  { id: CONCERT, label: 'Concert · 8 sections', kinds: ['intro', 'A', 'A2', 'B', 'C', 'B', 'A', 'outro'],
+    weights: [1, 1, 1, 1, 1, 1, 1, 1] },
 ];
 
 const KIND_BASE_INTENSITY: Record<SectionKind, number> = {
@@ -70,6 +73,9 @@ export function planStructure(ctx: GenContext, formId: string, totalBars: number
   const tpBar = ticksPerBar(meter);
 
   // Distribute bars across sections: weighted, even, minimum 2 bars each.
+  if (totalBars < form.kinds.length * 2 || !Number.isInteger(totalBars) || totalBars % 2) {
+    throw new Error('Each section needs at least two bars and an even total.');
+  }
   const weights = form.weights;
   const totalWeight = weights.reduce((a, b) => a + b, 0);
   const raw = weights.map((w) => (totalBars * w) / totalWeight);

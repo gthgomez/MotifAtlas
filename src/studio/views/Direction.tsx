@@ -139,7 +139,7 @@ export function Direction({
             onChange={(e) => set({ bars: +e.target.value })}
           >
             {Array.from({ length: 15 }, (_, i) => (i + 2) * 4).map((b) => (
-              <option key={b} value={b}>
+              <option key={b} value={b} disabled={s.form === 'concert' && b < 32}>
                 {b} bars{perBar ? ' · ' + Math.round(perBar * b) + 's' : ''}
               </option>
             ))}
@@ -185,6 +185,13 @@ export function Direction({
         <Slider label="Complexity" value={s.complexity} on={(complexity) => set({ complexity })} />
         <Slider label="Variation" value={s.variation} on={(variation) => set({ variation })} />
       </div>
+      <Field label="Musical arc">
+        <select value={s.arc ?? ''} onChange={e => set({ arc: (e.target.value || undefined) as GenerationSettings['arc'] })}>
+          <option value="">Scene default</option>
+          <option value="surge">Build to a strong return</option>
+          <option value="resolve">Rise and settle</option>
+        </select>
+      </Field>
       <details>
         <summary>Structure options</summary>
         <Field label="Meter">
@@ -201,7 +208,10 @@ export function Direction({
           </select>
         </Field>
         <Field label="Form">
-          <select aria-label="Form" value={s.form ?? 'random'} onChange={(e) => set({ form: e.target.value })}>
+          <select aria-label="Form" value={s.form ?? 'random'} onChange={(e) => {
+            const form = e.target.value;
+            set({ form, bars: form === 'concert' && s.bars < 32 ? 64 : s.bars });
+          }}>
             <option value="random">Automatic</option>
             {FORMS.map((f) => (
               <option key={f.id} value={f.id}>
@@ -210,6 +220,13 @@ export function Direction({
             ))}
           </select>
         </Field>
+        {s.form === 'concert' && <p>32–64 bars with a key change, a shared melody and a coda.
+          For a three-minute piece, try 64 bars in 4/4 at 80 BPM.</p>}
+        <label className="check">
+          <input type="checkbox" checked={s.expressive ?? s.form === 'concert'}
+            onChange={e => set({ expressive: e.target.checked })} />
+          Expressive phrasing
+        </label>
         {s.orchestration === 'studio' &&
           profile?.arrangement.battleMotion &&
           ['battle', 'boss'].includes(s.sceneId) && (

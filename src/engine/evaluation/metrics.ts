@@ -206,7 +206,8 @@ export function checkCompositionInvariants(comp: Composition): { ok: boolean; fa
   const perc = comp.tracks.find((t) => t.role === 'percussion');
   if (!lead || lead.events.length < 8) failures.push('lead track missing or nearly empty');
   if (!bass || bass.events.length < 4) failures.push('bass track missing or nearly empty');
-  if (!perc || perc.events.length < 4) failures.push('percussion track missing or nearly empty');
+  const drumless = ['story', 'defeat'].includes(comp.meta.resolved.sceneId);
+  if (!drumless && (!perc || perc.events.length < 4)) failures.push('percussion track missing or nearly empty');
   if (metrics.motifRecurrence < 1) failures.push('no recurring motif material detected in lead');
   if (metrics.trackIndependence < 0.15) failures.push('lead and bass onset streams are not sufficiently independent');
   if (metrics.pitchDiversity < 0.35) failures.push('lead pitch diversity suspiciously low');

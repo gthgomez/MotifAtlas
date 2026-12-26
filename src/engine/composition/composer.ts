@@ -16,13 +16,16 @@ import { generateSectionMelody } from './melody';
 import { generateSectionBass } from './bass';
 import { generateSectionAccompaniment, generateAtmosDrone, generateCounterMelody } from './accompaniment';
 import { generateDrumEvents, generateTimpaniEvents } from './rhythm';
-import { pickForm, planStructure } from './structure';
+import { CONCERT, FORMS, planStructure } from './structure';
 import { deriveStreams, type GenContext } from './context';
 import { buildTracks, clampLoopBounds, emptyParts, type ArrangedParts } from '../arrangement/arranger';
 import { getMood, getScene, getStyle, MOODS, randomStyleId, validateStyleProfile } from '../profiles';
 import type { AccompanimentKind } from '../profiles/types';
 import { scalePitchClasses, scalePitches } from '../theory/scales';
 import { prepareEnding, scoreScene } from './scoring';
+import { planConcert, orchestrateConcert } from './concert';
+import { phrasePerformance } from '../arrangement/performance';
+import { directScore } from '../arrangement/direction';
 import { scoreStudio, studioMix } from '../arrangement/studio';
 import {battleGroove,battleMotion,shapeBattlePart} from './battle';
 
@@ -77,6 +80,7 @@ export function generateComposition(options: GenerateOptions, constraints?: Comp
   );
 
   const form = constraints?.form ?? pickFormRaw(style, scene, resolveRng, settings.form);
+  if (form === CONCERT && settings.bars < 32) throw new Error('Choose 32–64 bars for Concert');
   const bars = normalizeBars(settings.bars, 4);
   const tempo =
     settings.tempo ??
@@ -126,8 +130,10 @@ export function generateComposition(options: GenerateOptions, constraints?: Comp
   ctx.sections = plan.sections;
   ctx.loop = plan.loop;
   ctx.totalTicks = plan.totalTicks;
-  ctx.harmony = generateHarmonyTimeline(ctx, constraints?.progressionBySection);
+  const concert = form === CONCERT ? planConcert(ctx) : undefined;
+  ctx.harmony = generateHarmonyTimeline(ctx, constraints?.progressionBySection ?? concert?.slots);
   prepareEnding(ctx);
+  if (concert) for (const part of concert.contexts) part.harmony = ctx.harmony;
 
   // ---- Motifs --------------------------------------------------------------
   const primary =
@@ -163,18 +169,21 @@ export function generateComposition(options: GenerateOptions, constraints?: Comp
   const loopFinalBar = Math.round(plan.loop.endTick / tpBar) - 1;
   let prevAccompaniment: AccompanimentKind | '' = '';
 
-  for (const section of plan.sections) {
-    const leadEvents = generateSectionMelody(ctx, section, primary, contrast);
+  for (const [index, section] of plan.sections.entries()) {
+    const local = concert?.contexts[index] ?? ctx;
+    const shift = (local.key.rootPc - key.rootPc + 18) % 12 - 6;
+    const move = (motif: MotifSpec) => shift ? { ...motif, anchorPitch: motif.anchorPitch + shift } : motif;
+    const leadEvents = generateSectionMelody(local, section, move(primary), move(contrast));
     parts.lead.push(...leadEvents);
-    parts.bass.push(...generateSectionBass(ctx, section));
+    parts.bass.push(...generateSectionBass(local, section));
 
     // Accompaniment kind: pad for calm sections, varied otherwise.
-    let kind = chooseAccompaniment(ctx, section, prevAccompaniment);
+    const kind: AccompanimentKind = concert && [1, 3, 6].includes(index) ? 'arpeggio' : chooseAccompaniment(local, section, prevAccompaniment);
     prevAccompaniment = kind;
-    if (kind === 'pad') parts.pad.push(...generateSectionAccompaniment(ctx, section, 'pad'));
-    else parts.harmony.push(...generateSectionAccompaniment(ctx, section, kind));
+    if (kind === 'pad') parts.pad.push(...generateSectionAccompaniment(local, section, 'pad'));
+    else parts.harmony.push(...generateSectionAccompaniment(local, section, kind));
 
-    parts.counter.push(...generateCounterMelody(ctx, section, leadEvents, contrast));
+    parts.counter.push(...generateCounterMelody(local, section, leadEvents, move(contrast)));
 
     const skipPerc = section.formRole === 'intro' && !scene.loopOnly && section.intensity < 0.5;
     if (!skipPerc) {
@@ -186,7 +195,7 @@ export function generateComposition(options: GenerateOptions, constraints?: Comp
         });
       parts.percussion.push(...shapeBattlePart(ctx,section,pattern,'percussion'));
     }
-    parts.atmos.push(...generateAtmosDrone(ctx, section));
+    parts.atmos.push(...generateAtmosDrone(local, section));
   }
 
   if (style.instruments.timpani) {
@@ -198,9 +207,22 @@ export function generateComposition(options: GenerateOptions, constraints?: Comp
   // ---- Arrange into tracks ---------------------------------------------------
   scoreScene(ctx, parts);
   if(settings.orchestration==='studio')scoreStudio(ctx,parts);
+  if (concert) orchestrateConcert(ctx, parts);
   const tracks = buildTracks(ctx, parts, settings.soundPalette);
   if(settings.orchestration==='studio') studioMix(ctx,tracks,!settings.soundPalette||settings.soundPalette==='style-default');
-  clampLoopBounds(tracks, plan.loop, plan.totalTicks);
+
+  if (concert && (!settings.soundPalette || settings.soundPalette === 'style-default')) {
+    const lead = tracks.find(t => t.role === 'lead');
+    const answer = tracks.find(t => t.role === 'counter');
+    if (answer && answer.instrumentId === lead?.instrumentId) {
+      answer.instrumentId = lead.instrumentId === 'wood-flute' ? 'viola-section' : 'wood-flute';
+      const range = INSTRUMENT_RANGES[answer.instrumentId];
+      if (range) for (const note of answer.events) {
+        while (note.pitch < range[0]) note.pitch += 12;
+        while (note.pitch > range[1]) note.pitch -= 12;
+      }
+    }
+  }
 
   // ---- Assemble ---------------------------------------------------------------
   const sections: Section[] = plan.sections.map((s) => ({
@@ -250,6 +272,9 @@ export function generateComposition(options: GenerateOptions, constraints?: Comp
     durationSec: ticksToSeconds(plan.totalTicks, tempo, PPQ),
   };
 
+  directScore(comp);
+  if (settings.expressive ?? !!concert) phrasePerformance(comp);
+  clampLoopBounds(comp.tracks, comp.loop, comp.totalTicks);
   const validation = validateComposition(comp, INSTRUMENT_RANGES);
   if (!validation.valid) {
     throw new Error(`Composition failed validation: ${validation.issues.filter(i => i.severity === 'error').map((i) => `${i.path}: ${i.message}`).join('; ')}`);
@@ -267,12 +292,14 @@ function normalizeSettings(options: GenerateOptions): GenerationSettings {
     if (v !== undefined && (!Number.isFinite(v) || v < 0 || v > 1)) throw new Error(`${key} must be between 0 and 1`);
   }
   if (options.drumRolls !== undefined && typeof options.drumRolls!=='boolean')throw new Error('Invalid drum roll setting');
+  if (options.expressive !== undefined && typeof options.expressive !== 'boolean') throw new Error('Invalid phrasing setting');
+  if (options.arc !== undefined && options.arc !== 'surge' && options.arc !== 'resolve') throw new Error('Unknown musical arc');
   if (options.orchestration !== undefined && options.orchestration !== 'studio')throw new Error('Unknown orchestration');
   if (options.seed !== undefined && (!Number.isInteger(options.seed) || options.seed < 0 || options.seed > 4294967295)) throw new Error('seed must be an unsigned 32-bit integer');
   if (options.bars !== undefined && (!Number.isFinite(options.bars) || options.bars < 8 || options.bars > 64)) throw new Error('bars must be between 8 and 64');
   if (options.tempo !== undefined && (!Number.isFinite(options.tempo) || options.tempo < 40 || options.tempo > 260)) throw new Error('tempo must be between 40 and 260 BPM');
   if (options.timeSignature && (options.timeSignature.beatUnit !== 4 || ![3, 4].includes(options.timeSignature.beats))) throw new Error('supported meters are 3/4 and 4/4');
-  if (options.form && options.form !== 'random' && !['A-A2-B-A', 'A-B-A-C', 'Intro-A-B-A2', 'A-B-C-B'].includes(options.form)) throw new Error('unknown form');
+  if (options.form && options.form !== 'random' && !FORMS.some(f => f.id === options.form)) throw new Error('unknown form');
   if (options.key && options.key !== 'random' && (!Number.isInteger(options.key.rootPc) || options.key.rootPc < 0 || options.key.rootPc > 11)) throw new Error('key root must be a pitch class');
   return {
     styleId: options.styleId,
@@ -288,6 +315,8 @@ function normalizeSettings(options: GenerateOptions): GenerationSettings {
     key: options.key ?? 'random',
     form: options.form ?? 'random',
     soundPalette: options.soundPalette,
+    ...(options.expressive !== undefined && { expressive: options.expressive }),
+    ...(options.arc && { arc: options.arc }),
     orchestration: options.orchestration,
     drumRolls: options.drumRolls,
     variationOf: options.variationOf,
