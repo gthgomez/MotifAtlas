@@ -16,6 +16,7 @@
 // ---------------------------------------------------------------------------
 // Core
 // ---------------------------------------------------------------------------
+export { reviewScore } from './evaluation/review';
 export { PPQ, ENGINE_VERSION, PROJECT_SCHEMA_VERSION, ROLE_CHANNELS, LAYER_BY_ROLE } from './core/types';
 export type {
   Articulation,

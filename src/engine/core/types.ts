@@ -168,6 +168,8 @@ export interface GenerationSettings {
   /** Sound palette used for arrangement; composition stays palette-independent. */
   /** Omitted on recovered generation recipes. Stored scores retain their own mix. */
   orchestration?: 'studio';
+  /** Optional expressive arrangement applied during generation. */
+  arc?: 'surge' | 'resolve';
   /** Roll into the next battle phrase. Quiet tom turns are the fallback. */
   drumRolls?: boolean;
   soundPalette?: string;

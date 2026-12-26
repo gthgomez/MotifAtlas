@@ -23,6 +23,7 @@ import { getMood, getScene, getStyle, MOODS, randomStyleId, validateStyleProfile
 import type { AccompanimentKind } from '../profiles/types';
 import { scalePitchClasses, scalePitches } from '../theory/scales';
 import { prepareEnding, scoreScene } from './scoring';
+import { directScore } from '../arrangement/direction';
 import { scoreStudio, studioMix } from '../arrangement/studio';
 import {battleGroove,battleMotion,shapeBattlePart} from './battle';
 
@@ -200,7 +201,6 @@ export function generateComposition(options: GenerateOptions, constraints?: Comp
   if(settings.orchestration==='studio')scoreStudio(ctx,parts);
   const tracks = buildTracks(ctx, parts, settings.soundPalette);
   if(settings.orchestration==='studio') studioMix(ctx,tracks,!settings.soundPalette||settings.soundPalette==='style-default');
-  clampLoopBounds(tracks, plan.loop, plan.totalTicks);
 
   // ---- Assemble ---------------------------------------------------------------
   const sections: Section[] = plan.sections.map((s) => ({
@@ -250,6 +250,8 @@ export function generateComposition(options: GenerateOptions, constraints?: Comp
     durationSec: ticksToSeconds(plan.totalTicks, tempo, PPQ),
   };
 
+  directScore(comp);
+  clampLoopBounds(comp.tracks, comp.loop, comp.totalTicks);
   const validation = validateComposition(comp, INSTRUMENT_RANGES);
   if (!validation.valid) {
     throw new Error(`Composition failed validation: ${validation.issues.filter(i => i.severity === 'error').map((i) => `${i.path}: ${i.message}`).join('; ')}`);
@@ -267,6 +269,7 @@ function normalizeSettings(options: GenerateOptions): GenerationSettings {
     if (v !== undefined && (!Number.isFinite(v) || v < 0 || v > 1)) throw new Error(`${key} must be between 0 and 1`);
   }
   if (options.drumRolls !== undefined && typeof options.drumRolls!=='boolean')throw new Error('Invalid drum roll setting');
+  if (options.arc !== undefined && options.arc !== 'surge' && options.arc !== 'resolve') throw new Error('Unknown musical arc');
   if (options.orchestration !== undefined && options.orchestration !== 'studio')throw new Error('Unknown orchestration');
   if (options.seed !== undefined && (!Number.isInteger(options.seed) || options.seed < 0 || options.seed > 4294967295)) throw new Error('seed must be an unsigned 32-bit integer');
   if (options.bars !== undefined && (!Number.isFinite(options.bars) || options.bars < 8 || options.bars > 64)) throw new Error('bars must be between 8 and 64');
@@ -288,6 +291,7 @@ function normalizeSettings(options: GenerateOptions): GenerationSettings {
     key: options.key ?? 'random',
     form: options.form ?? 'random',
     soundPalette: options.soundPalette,
+    ...(options.arc && { arc: options.arc }),
     orchestration: options.orchestration,
     drumRolls: options.drumRolls,
     variationOf: options.variationOf,

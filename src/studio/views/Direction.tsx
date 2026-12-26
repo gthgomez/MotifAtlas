@@ -185,6 +185,13 @@ export function Direction({
         <Slider label="Complexity" value={s.complexity} on={(complexity) => set({ complexity })} />
         <Slider label="Variation" value={s.variation} on={(variation) => set({ variation })} />
       </div>
+      <Field label="Musical arc">
+        <select value={s.arc ?? ''} onChange={e => set({ arc: (e.target.value || undefined) as GenerationSettings['arc'] })}>
+          <option value="">Scene default</option>
+          <option value="surge">Build to a strong return</option>
+          <option value="resolve">Rise and settle</option>
+        </select>
+      </Field>
       <details>
         <summary>Structure options</summary>
         <Field label="Meter">

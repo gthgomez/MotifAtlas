@@ -126,6 +126,7 @@ export function validateProjectFile(data: unknown): { valid: boolean; issues: st
   if (!integer(settings.bars, 8, 64) || (settings.form !== undefined && settings.form !== 'random' && !forms.includes(settings.form))) return fail('invalid generation structure');
   if (settings.timeSignature!==undefined && (!record(settings.timeSignature) || ![3, 4].includes(settings.timeSignature.beats) || settings.timeSignature.beatUnit !== 4)) return fail('invalid generation meter');
   if (settings.drumRolls!==undefined&&typeof settings.drumRolls!=='boolean')return fail('invalid drum roll setting');
+  if (settings.arc !== undefined && settings.arc !== 'surge' && settings.arc !== 'resolve') return fail('invalid musical arc');
   if (settings.orchestration !== undefined && settings.orchestration !== 'studio') return fail('invalid orchestration');
   if (settings.soundPalette !== undefined && (typeof settings.soundPalette !== 'string' || (settings.soundPalette !== 'style-default' && !PALETTE_IDS.includes(settings.soundPalette)))) return fail('invalid generation palette');
   for (const key of ['intensity', 'complexity', 'variation']) if (!real(c.meta.settings[key], 0, 1)) return fail('invalid generation settings');

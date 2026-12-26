@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import {
   composeCue,
+  reviewScore,
   createVariation,
   cueSettings,
   deriveSeed,
@@ -92,6 +93,7 @@ export function Music({ active, initial }: { active: boolean; initial?: Draft })
     () => ({ ...snapshotMix(score, palette, mix, {}), title: name.trim() || score.title }),
     [score, mix, palette, name]
   );
+  const review = useMemo(() => reviewScore(sound), [sound]);
   const rev = revision({ kind: 'music', score: sound, loopBody: loop }, rights);
   rev.edit.loop = loop;
   const draft: Draft = { id: current.id, name, rev };
@@ -334,6 +336,15 @@ export function Music({ active, initial }: { active: boolean; initial?: Draft })
             </div>
           </div>
         </div>
+        <details className="panel">
+          <summary>Score review · {review.tips.length} suggestions</summary>
+          <p>Section activity includes note length, velocity and track volume. Higher values mean more sustained sound.</p>
+          <div className="row">
+            {review.sections.map(s => <span key={s.bar}>{s.label} · bar {s.bar} · {s.parts} parts · {s.activity.toFixed(2)}</span>)}
+          </div>
+          {review.tips.length ? <ul>{review.tips.map(t => <li key={t}>{t}</li>)}</ul>
+            : <p>No patterns flagged. Listen for how the melody returns.</p>}
+        </details>
         <div className="panel timeline">
           <PianoRoll
             active={active}

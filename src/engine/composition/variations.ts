@@ -37,6 +37,7 @@ export function createVariation(base: Composition, opts: VariationOptions): Comp
     key: base.meta.resolved.key,
     form: base.meta.resolved.form,
     soundPalette: base.meta.resolved.soundPalette === 'style-default' ? undefined : base.meta.resolved.soundPalette,
+    arc: base.meta.settings.arc,
     orchestration: base.meta.settings.orchestration,
     drumRolls: base.meta.settings.drumRolls,
     variationOf: base.id,
