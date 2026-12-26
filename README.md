@@ -25,6 +25,10 @@ Open the local address printed by Vite, normally [127.0.0.1:5173](http://127.0.0
 
 **Back up your work.** Libraries live in IndexedDB for one browser profile and origin. In **Library**, choose **Back up project** before clearing site data or changing ports, browsers or machines. Use **Restore a copy** to open it elsewhere. Project backups can contain original recordings and private credits.
 
+## Develop a longer piece
+
+In **Music → Structure options**, choose **Journey** and generate 32–96 bars. Open **Composition workshop**, select a few bars and choose **Surprise me** or a specific revision. Listen to the original and alternate takes at matched levels. Keep the one you like or discard the comparison. The [workshop guide](docs/workshop.md) covers phrase locks, harmony, dynamics, listening notes and the engine API.
+
 ## Choose the right export
 
 | Goal | Export |

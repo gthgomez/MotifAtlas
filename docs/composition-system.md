@@ -4,7 +4,7 @@
 
 A primary two-bar motif is generated from a weighted rhythm vocabulary and scale-index contour. Repeated tones, steps and bounded leaps give each cell an identity. A second motif supplies contrast. Section and phrase roles choose restatement, answer, rhythmic change, register movement, sequence, fragment, inversion, expansion, augmentation and ornament operations. Transformations are recorded as provenance labels on note events.
 
-Four forms are supported: A–A′–B–A, A–B–A–C, Intro–A–B–A′, and A–B–C–B. The default is 32 bars; 8–64 bars are supported, rounded to multiples of four. Section lengths tile the requested length. Phrase lengths fit their sections. An introductory section can play once before the loop region.
+The four short forms are A–A′–B–A, A–B–A–C, Intro–A–B–A′, and A–B–C–B. The default is 32 bars; 8–64 bars are supported, rounded to multiples of four. Section lengths tile the requested length. Phrase lengths fit their sections. An introductory section can play once before the loop region. The two longer forms are Concert (32–64 bars) and [Journey](workshop.md) (32–96 bars).
 
 Harmony draws from multiple weighted progression templates per style. Mood and energy change harmonic pacing and color. Borrowed chords and seventh/ninth extensions provide controlled tension. Chord voicings minimize travel from previous voices. Melody, bass and accompaniment read the same timeline. Cadential phrase endings create answers; bass uses root/fifth, walking, arpeggio, repeated, syncopated, sustained or ostinato patterns, independent of melody notes.
 

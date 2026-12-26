@@ -33,6 +33,7 @@ export class Rng {
 
   constructor(seed: number | string) {
     const s = typeof seed === 'string' ? hashString(seed) : seed >>> 0;
+    this.streamId = String(seed);
     this.nextFloat = mulberry32(s);
   }
 

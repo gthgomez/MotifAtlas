@@ -26,6 +26,10 @@ Leave `ATLAS_URL` unset for development checks. Playwright uses a dedicated cont
 
 The matrix checks each style and mood with three seeds. It compares note streams, independently parses MIDI and validates native score round trips. The fixed scores under `tests/fixtures` check compatibility with earlier versions. They contain synthesized project data only. The optional `npm run samples` and `npm run samples:audio` commands regenerate the separate development galleries in ignored directories.
 
+## Exercise the composition workshop
+
+Use the local development checks above with `npm.cmd run test:browser -- workshop.spec.ts` to focus on the new tools. Check that loopback port 5178 is free before launching. Playwright starts and stops its own server. The first test selects Journey, compares an excerpt, starts both previews, keeps a take, checks Undo and Redo, locks the passage and checks phone-width layout and accessibility. The second test decodes comparison WAVs and measures their loudness. Copy the workshop screenshot and browser report out of `test-results` before another run replaces them. For a listening check, follow [the workshop guide](workshop.md) and compare the full mix before and after a change.
+
 ## Generate a listening collection
 
 ```powershell

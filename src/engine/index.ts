@@ -17,10 +17,16 @@
 // Core
 // ---------------------------------------------------------------------------
 export { reviewAudio, analyzeStems } from './evaluation/listen';
+export { comparePassages } from './evaluation/compare';
+export { artisticReview, type ListeningNote } from './evaluation/artistry';
+export { proposePassages, revisePassage, revisionIdeas, passageBounds, togglePassageLock,
+  type Revision, type RevisionIdea } from './composition/revision';
 export { reviewScore } from './evaluation/review';
 export { PPQ, ENGINE_VERSION, PROJECT_SCHEMA_VERSION, ROLE_CHANNELS, LAYER_BY_ROLE } from './core/types';
 export type {
   Articulation,
+  BarRange,
+  PassageLock,
   Chord,
   ChordQuality,
   Composition,
