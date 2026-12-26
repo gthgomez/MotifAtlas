@@ -35,6 +35,7 @@ export function Direction({
     setPreset('');
     on({ ...s, ...patch });
   };
+  const long = s.form === 'concert' || s.form === 'journey';
   const key = s.key && s.key !== 'random' ? s.key : undefined;
   const profile = STYLES.find((st) => st.id === s.styleId);
   const meter =
@@ -138,8 +139,8 @@ export function Direction({
             value={s.bars}
             onChange={(e) => set({ bars: +e.target.value })}
           >
-            {Array.from({ length: 15 }, (_, i) => (i + 2) * 4).map((b) => (
-              <option key={b} value={b} disabled={s.form === 'concert' && b < 32}>
+            {Array.from({ length: s.form === 'journey' ? 23 : 15 }, (_, i) => (i + 2) * 4).map((b) => (
+              <option key={b} value={b} disabled={long && b < 32}>
                 {b} bars{perBar ? ' · ' + Math.round(perBar * b) + 's' : ''}
               </option>
             ))}
@@ -210,7 +211,8 @@ export function Direction({
         <Field label="Form">
           <select aria-label="Form" value={s.form ?? 'random'} onChange={(e) => {
             const form = e.target.value;
-            set({ form, bars: form === 'concert' && s.bars < 32 ? 64 : s.bars });
+            set({ form, bars: (form === 'concert' || form === 'journey') && s.bars < 32
+              ? 64 : Math.min(s.bars, form === 'journey' ? 96 : 64) });
           }}>
             <option value="random">Automatic</option>
             {FORMS.map((f) => (
@@ -220,10 +222,12 @@ export function Direction({
             ))}
           </select>
         </Field>
+        {s.form === 'journey' && <p>32–96 bars. The seed shapes the section lengths, two key changes,
+          a false return and a transformed reprise. Try 80 bars at 72 BPM.</p>}
         {s.form === 'concert' && <p>32–64 bars with a key change, a shared melody and a coda.
           For a three-minute piece, try 64 bars in 4/4 at 80 BPM.</p>}
         <label className="check">
-          <input type="checkbox" checked={s.expressive ?? s.form === 'concert'}
+          <input type="checkbox" checked={s.expressive ?? long}
             onChange={e => set({ expressive: e.target.checked })} />
           Expressive phrasing
         </label>

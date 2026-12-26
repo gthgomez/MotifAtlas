@@ -57,6 +57,7 @@ export function createVariation(base: Composition, opts: VariationOptions): Comp
   }
   if (keepHarmony) {
     constraints.progressionBySection = extractProgression(base);
+    if (settings.form === 'journey') constraints.journeySeed = base.meta.resolved.seeds.journey;
   }
 
   return generateComposition(settings, constraints);

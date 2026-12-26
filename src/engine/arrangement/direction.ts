@@ -8,7 +8,7 @@ import { isSting } from '../composition/scoring';
 export function returnIndex(score: Composition) {
   const last = score.sections.length - 1;
   if (score.sections[last]?.kind === 'outro') return Math.max(0, last - 1);
-  return score.meta.resolved.form === 'A-B-A-C' ? 2 : last;
+  return score.meta.resolved.form === 'A-B-A-C' ? Math.min(2,last) : last;
 }
 
 // Leave the first call and the cadence intact. Reflect a fragment of the

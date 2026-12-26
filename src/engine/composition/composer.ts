@@ -23,6 +23,7 @@ import { getMood, getScene, getStyle, MOODS, randomStyleId, validateStyleProfile
 import type { AccompanimentKind } from '../profiles/types';
 import { scalePitchClasses, scalePitches } from '../theory/scales';
 import { prepareEnding, scoreScene } from './scoring';
+import { JOURNEY, planJourney, developJourney } from './journey';
 import { planConcert, orchestrateConcert } from './concert';
 import { phrasePerformance } from '../arrangement/performance';
 import { directScore } from '../arrangement/direction';
@@ -41,12 +42,16 @@ export interface CompositionConstraints {
   /** Per-section progression slots (variation inheritance). */
   progressionBySection?: Record<string, import('../profiles/types').ProgressionSlot[]>;
   form?: string;
+  /** Reuse the section grid and key changes when inheriting Journey harmony. */
+  journeySeed?: number;
 }
 
 export interface GenerateOptions extends GenerationSettings {}
 
 export function generateComposition(options: GenerateOptions, constraints?: CompositionConstraints): Composition {
-  const settings = normalizeSettings(options);
+  const settings = normalizeSettings(constraints?.form === undefined ? options : { ...options, form:constraints.form });
+  if (constraints?.journeySeed !== undefined && (!Number.isInteger(constraints.journeySeed) ||
+      constraints.journeySeed < 0 || constraints.journeySeed > 4294967295)) throw new Error('Invalid Journey seed');
   const seed = settings.seed;
   const resolveRng = createMasterRng(seed).fork('resolve');
 
@@ -79,9 +84,12 @@ export function generateComposition(options: GenerateOptions, constraints?: Comp
     style.meters.map((m) => (m.beats === 4 ? 3 : 1) * (m.beats === 3 && mood.id === 'peaceful' ? 2 : 1)),
   );
 
-  const form = constraints?.form ?? pickFormRaw(style, scene, resolveRng, settings.form);
+  const form = pickFormRaw(style, scene, resolveRng, settings.form);
   if (form === CONCERT && settings.bars < 32) throw new Error('Choose 32–64 bars for Concert');
-  const bars = normalizeBars(settings.bars, 4);
+  const journey = form === JOURNEY;
+  if (journey && settings.bars < 32) throw new Error('Choose 32–96 bars for Journey');
+  const bars = normalizeBars(settings.bars, 4, journey ? 96 : 64);
+  const planSeed = constraints?.journeySeed ?? deriveSeed(seed, 'journey');
   const tempo =
     settings.tempo ??
     clamp(Math.round(
@@ -126,11 +134,11 @@ export function generateComposition(options: GenerateOptions, constraints?: Comp
   };
 
   // ---- Structure + harmony ------------------------------------------------
-  const plan = planStructure(ctx, form, bars, meter);
+  const plan = planStructure(ctx, form, bars, meter, planSeed);
   ctx.sections = plan.sections;
   ctx.loop = plan.loop;
   ctx.totalTicks = plan.totalTicks;
-  const concert = form === CONCERT ? planConcert(ctx) : undefined;
+  const concert = journey ? planJourney(ctx, planSeed) : form === CONCERT ? planConcert(ctx) : undefined;
   ctx.harmony = generateHarmonyTimeline(ctx, constraints?.progressionBySection ?? concert?.slots);
   prepareEnding(ctx);
   if (concert) for (const part of concert.contexts) part.harmony = ctx.harmony;
@@ -208,6 +216,7 @@ export function generateComposition(options: GenerateOptions, constraints?: Comp
   scoreScene(ctx, parts);
   if(settings.orchestration==='studio')scoreStudio(ctx,parts);
   if (concert) orchestrateConcert(ctx, parts);
+  if (journey) developJourney(ctx, parts, planSeed);
   const tracks = buildTracks(ctx, parts, settings.soundPalette);
   if(settings.orchestration==='studio') studioMix(ctx,tracks,!settings.soundPalette||settings.soundPalette==='style-default');
 
@@ -252,6 +261,7 @@ export function generateComposition(options: GenerateOptions, constraints?: Comp
         ppq: PPQ,
         seeds: {
           master: seed,
+          ...(journey && { journey: planSeed }),
           ...Object.fromEntries(
             Object.keys(deriveStreams(seed)).map((k) => [k, deriveSeed(seed, k)]),
           ),
@@ -296,7 +306,9 @@ function normalizeSettings(options: GenerateOptions): GenerationSettings {
   if (options.arc !== undefined && options.arc !== 'surge' && options.arc !== 'resolve') throw new Error('Unknown musical arc');
   if (options.orchestration !== undefined && options.orchestration !== 'studio')throw new Error('Unknown orchestration');
   if (options.seed !== undefined && (!Number.isInteger(options.seed) || options.seed < 0 || options.seed > 4294967295)) throw new Error('seed must be an unsigned 32-bit integer');
-  if (options.bars !== undefined && (!Number.isFinite(options.bars) || options.bars < 8 || options.bars > 64)) throw new Error('bars must be between 8 and 64');
+  const maximum = options.form === JOURNEY ? 96 : 64;
+  if (options.bars !== undefined && (!Number.isInteger(options.bars) || options.bars < 8 || options.bars > maximum))
+    throw new Error('bars must be between 8 and ' + maximum);
   if (options.tempo !== undefined && (!Number.isFinite(options.tempo) || options.tempo < 40 || options.tempo > 260)) throw new Error('tempo must be between 40 and 260 BPM');
   if (options.timeSignature && (options.timeSignature.beatUnit !== 4 || ![3, 4].includes(options.timeSignature.beats))) throw new Error('supported meters are 3/4 and 4/4');
   if (options.form && options.form !== 'random' && !FORMS.some(f => f.id === options.form)) throw new Error('unknown form');
@@ -324,9 +336,9 @@ function normalizeSettings(options: GenerateOptions): GenerationSettings {
   };
 }
 
-function normalizeBars(bars: number, minSections: number): number {
+function normalizeBars(bars: number, minSections: number, maximum: number): number {
   const rounded = Math.round(bars / 4) * 4;
-  return clamp(Math.max(minSections * 2, Math.min(64, rounded)), 8, 64);
+  return clamp(Math.max(minSections * 2, Math.min(maximum, rounded)), 8, maximum);
 }
 
 function pickWeightedMood(rng: Rng, style: ReturnType<typeof getStyle>): string {

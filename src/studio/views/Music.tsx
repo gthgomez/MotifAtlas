@@ -43,6 +43,7 @@ import { checkDelivery, wave } from '../library/render';
 import { initMix, PianoRoll, type Mix } from '../PianoRoll';
 import { Direction } from './Direction';
 import { GameTheme } from './GameTheme';
+import { Workshop } from './Workshop';
 import { Landscape } from './Landscape';
 
 type Take = {
@@ -61,7 +62,7 @@ const take = (score: Composition, opts: Partial<Take> = {}): Take => ({
   mix: initMix(score),
   palette: 'style-default',
   rights: original(),
-  loop: score.meta.resolved.form !== 'concert' && !isSting(score.meta.resolved.sceneId),
+  loop: !['concert', 'journey'].includes(score.meta.resolved.form) && !isSting(score.meta.resolved.sceneId),
   dirty: false,
   ...opts,
 });
@@ -89,6 +90,7 @@ export function Music({ active, initial }: { active: boolean; initial?: Draft })
   const [playing, setPlaying] = useState(false);
   const [volume, setVolume] = useState(0.9);
   const [key, setKey] = useState(0);
+  const [rollVersion, resetRoll] = useState(0);
   const player = getPlayer();
   const sound = useMemo(
     () => ({ ...snapshotMix(score, palette, mix, {}), title: name.trim() || score.title }),
@@ -375,10 +377,18 @@ export function Music({ active, initial }: { active: boolean; initial?: Draft })
               </li>)}</ul>
             : <p>No sustained audio issues flagged.</p>)}
         </details>
+        <Workshop key={'workshop-' + key} score={score} sound={sound} active={active} playing={playing} volume={volume}
+          seek={seekFlag} pause={() => {
+            if (player.state === 'playing') { player.pause(); setPlaying(false); setTick(player.positionTick); }
+          }} commit={(next) => {
+            if (next.tracks !== score.tracks) resetRoll(v => v + 1);
+            notes.set(next);
+            patch({});
+          }} />
         <div className="panel timeline">
           <PianoRoll
             active={active}
-            key={key}
+            key={key + '/' + rollVersion}
             score={score}
             sound={sound}
             tick={tick}

@@ -313,13 +313,19 @@ function buildPiano(ctx: BaseAudioContext, destination: AudioNode, bank: VoiceBa
     out.connect(destination);
     const master = ctx.createGain();
     master.connect(out);
-    applyAdsr(master, time, adj.duration, { attack: 0.003, decay: 0.5, sustain: 0.12, release: 0.12, peak });
+    // Let tenuto and connected notes ring under a half-pedal. The paired
+    // strings go slightly out of phase as their upper partials die away.
+    const pedal = articulation === 'tenuto' || articulation === 'legato';
+    const release = pedal ? .62 : .14;
+    applyAdsr(master, time, adj.duration, { attack: .003, decay: .58, sustain: .17, release, peak });
     const nodes: AudioNode[] = [out, master];
     const stoppers: Array<() => void> = [];
     const partials: Array<[number, number, number]> = [
-      [1, 1, 1.6],
-      [2, 0.32, 1.0],
-      [3, 0.12, 0.55],
+      [1, .82, 2.6],
+      [1.0011, .195, 2.1],
+      [2.002, .14 + .29 * velocity / 127, 1.45],
+      [3.008, .045 + .14 * (velocity / 127) ** 2, .73],
+      [1.5, pedal ? .049 : .009, 2.35],
     ];
     let firstOsc: OscillatorNode | null = null;
     for (const [ratio, gain, decay] of partials) {
@@ -333,7 +339,7 @@ function buildPiano(ctx: BaseAudioContext, destination: AudioNode, bank: VoiceBa
       osc.connect(g);
       g.connect(master);
       osc.start(time);
-      osc.stop(time + Math.max(decay, adj.duration) + 0.15);
+      osc.stop(time + Math.max(decay, adj.duration) + release);
       stoppers.push(() => {
         try {
           osc.stop();
@@ -344,7 +350,7 @@ function buildPiano(ctx: BaseAudioContext, destination: AudioNode, bank: VoiceBa
       nodes.push(osc, g);
       if (!firstOsc) firstOsc = osc;
     }
-    bank.add(nodes, time, time + Math.max(1.6, adj.duration) + .15);
+    bank.add(nodes, time, time + Math.max(2.6, adj.duration) + release);
   };
 }
 
@@ -368,7 +374,7 @@ function buildElectricPiano(ctx: BaseAudioContext, destination: AudioNode, bank:
     mod.frequency.setValueAtTime(midiToFreq(pitch), time);
     const modGain = ctx.createGain();
     // A light strike should not have the same metallic attack as a hard one.
-    modGain.gain.setValueAtTime(midiToFreq(pitch) * (.72 + 1.88 * (velocity / 127) ** 2), time);
+    modGain.gain.setValueAtTime(midiToFreq(pitch) * (.49 + 1.57 * (velocity / 127) ** 2), time);
     modGain.gain.exponentialRampToValueAtTime(Math.max(20, midiToFreq(pitch) * 0.5), time + 0.5);
     mod.connect(modGain);
     modGain.connect(carrier.frequency);
@@ -594,7 +600,10 @@ function buildAnalogPad(ctx: BaseAudioContext, destination: AudioNode, bank: Voi
 // ---------------------------------------------------------------------------
 
 function buildPercKit(ctx: BaseAudioContext, destination: AudioNode, bank: VoiceBank, impact=false): VoiceFn {
+  const hands = new Map<number, number>();
   return (time, pitch, velocity) => {
+    const side = -(hands.get(pitch) ?? 1);
+    hands.set(pitch, side);
     const vel = impact ? Math.pow(Math.max(0,velocity/127),1.15) : Math.max(0.25, velocity / 127);
     const nodes: AudioNode[] = [];
     const stoppers: Array<() => void> = [];
@@ -658,18 +667,18 @@ function buildPercKit(ctx: BaseAudioContext, destination: AudioNode, bank: Voice
         const n = noise();
         const bp = ctx.createBiquadFilter();
         bp.type = 'bandpass';
-        bp.frequency.setValueAtTime(impact?2400:1800, time);
+        bp.frequency.setValueAtTime((impact?2400:1800) + side * 140, time);
         bp.Q.setValueAtTime(impact?.65:.9, time);
         const ng = ctx.createGain();
         env(ng, (impact?.95:.8) * vel, impact?.18:.16);
         n.connect(bp);
         bp.connect(ng);
         ng.connect(out);
-        n.start(time);
+        n.start(time, side > 0 ? .21 : .036);
         n.stop(time + 0.2);
         const body = ctx.createOscillator();
         body.type = 'triangle';
-        body.frequency.setValueAtTime(impact?168:190, time);
+        body.frequency.setValueAtTime((impact?168:190) + 4 * side, time);
         const bg = ctx.createGain();
         env(bg, (impact?.65:.4) * vel, impact?.12:.08);
         body.connect(bg);
@@ -954,6 +963,7 @@ function buildTimpani(ctx: BaseAudioContext, destination: AudioNode, bank: Voice
 // spectrum but approach the target pitch from different starting points.
 function ensemble(ctx:BaseAudioContext,destination:AudioNode,strings:boolean):VoiceFn {
   const bank=new VoiceBank(strings?10:6);
+  let endOfStroke = -1, direction = 1, lastPitch = 60;
   const harmonics=strings
     ? [0,.92,.43,.29,.19,.17,.095,.12,.074,.063,.052,.067,.03,.033,.02,.015]
     : [0,.66,.89,.77,.54,.29,.3,.18,.09,.068,.026,.015];
@@ -981,11 +991,16 @@ function ensemble(ctx:BaseAudioContext,destination:AudioNode,strings:boolean):Vo
     filter.connect(env);env.connect(output);output.connect(destination);
     const rolloff=Math.pow(2,-Math.max(0,pitch-68)/42);
     const peak=velocityPeak(velocity)*adj.peakMul*rolloff*(strings?1.06:1.18);
-    const legato = articulation === 'legato';
+    const gap = time - endOfStroke;
+    const legato = articulation === 'legato' && gap >= -.025 && gap < .086;
+    const bend = legato ? Math.max(-24,Math.min(24,(lastPitch-pitch)*4)) : strings ? -5 : -14;
+    if (!legato) direction *= -1;
+    endOfStroke = time + length;
+    lastPitch = pitch;
     const rise = Math.min(length * .36, strings ? (legato ? .036 : .086 - .035 * forte) : .019);
     env.gain.setValueAtTime(0,time);
     env.gain.linearRampToValueAtTime(peak,time+rise);
-    const sustained=peak*(strings?.94:.77);
+    const sustained=peak*(strings ? .85 + direction*.045 : .72 + .1*forte);
     env.gain.exponentialRampToValueAtTime(sustained,time+Math.min(length,rise+.10));
     // Change bow pressure without retriggering the note. Longer strokes
     // taper before the bow turns. The two desks drift at different rates.
@@ -1005,7 +1020,7 @@ function ensemble(ctx:BaseAudioContext,destination:AudioNode,strings:boolean):Vo
       body.type = 'bandpass';
       body.frequency.value = Math.min(ctx.sampleRate * .42, 1450 + freq);
       body.Q.value = .82;
-      friction.gain.setValueAtTime(legato ? .058 : .14, time);
+      friction.gain.setValueAtTime(legato ? .036 : .13 + direction * .03, time);
       friction.gain.setTargetAtTime(.024 + forte * .018, time + rise * .55, .046);
       hair.connect(body); body.connect(friction); friction.connect(filter);
       hair.start(time, (pitch * .073 + velocity * .017) % 1.8);
@@ -1017,7 +1032,7 @@ function ensemble(ctx:BaseAudioContext,destination:AudioNode,strings:boolean):Vo
       osc.setPeriodicWave(wave);
       osc.frequency.value=freq;
       const tuning=sign*(strings?3.8:3.5);
-      osc.detune.setValueAtTime(tuning-(strings?6:17),time);
+      osc.detune.setValueAtTime(tuning+bend,time);
       osc.detune.linearRampToValueAtTime(tuning,time+Math.min(length*.6,.035));
       const trim=ctx.createGain();trim.gain.value=sign===1?.46:.54;
       osc.connect(trim);trim.connect(filter);
@@ -1026,7 +1041,7 @@ function ensemble(ctx:BaseAudioContext,destination:AudioNode,strings:boolean):Vo
         lfo.frequency.setValueAtTime((strings ? 4.68 + forte * .62 : 4.68) + sign * .193, time);
         if (strings) lfo.frequency.linearRampToValueAtTime(5.26 + sign * .29, time + length);
         depth.gain.setValueAtTime(0,time);
-        depth.gain.setTargetAtTime(strings?10:5,time+.16,.115);
+        depth.gain.setTargetAtTime(strings ? 4 + 7 * forte : 5,time + (legato ? .055 : .18),.115);
         lfo.connect(depth);depth.connect(osc.detune);
         lfo.start(time);lfo.stop(end);nodes.push(lfo,depth);
       }
@@ -1085,6 +1100,7 @@ function hallKit(ctx:BaseAudioContext,dest:AudioNode):VoiceFn {
 // decay before the fundamental. Both respond to gate length and velocity.
 function chamber(ctx:BaseAudioContext,dest:AudioNode,wind:boolean):VoiceFn{
   const bank=new VoiceBank(wind?6:12);
+  let breath = 0, previous = -1, previousPitch = 60;
   const voice:VoiceFn=(t,p,v,d,a)=>{
     const adj=articulationAdjust(d,a);
     const length=Math.max(.035,adj.duration);
@@ -1094,14 +1110,19 @@ function chamber(ctx:BaseAudioContext,dest:AudioNode,wind:boolean):VoiceFn{
     out.connect(dest);
     const env=ctx.createGain();env.connect(out);
     const amp=velocityPeak(v)*adj.peakMul*(wind?.79:1.08)*Math.pow(2,-Math.max(p-72,0)/32);
-    const joined = a === 'legato';
+    const gap = t - previous;
+    const joined = a === 'legato' && gap >= -.02 && gap < .09;
+    const inflection = joined ? Math.max(-19,Math.min(19,(previousPitch-p)*5)) : -12;
+    breath = gap >= .09 || gap < -.02 ? 0 : Math.min(1, breath + d * .18);
+    previous = t + length;
+    previousPitch = p;
     const attack = Math.min(length * .36, wind ? (joined ? .034 : .072 - v * .00023) : .008);
     env.gain.setValueAtTime(0,t);
     env.gain.linearRampToValueAtTime(amp,t+attack);
     if (wind && length > .32) {
       // The jet steadies, swells, then runs out of air at the end of a breath.
       env.gain.linearRampToValueAtTime(amp * .82, t + length * .28);
-      env.gain.linearRampToValueAtTime(amp * .98, t + length * .67);
+      env.gain.linearRampToValueAtTime(amp * (.98 - .15 * breath), t + length * .67);
       env.gain.linearRampToValueAtTime(amp * (joined ? .71 : .48), t + length);
     } else {
       env.gain.exponentialRampToValueAtTime(Math.max(.0001,amp*(wind?.85:Math.max(.03,Math.exp(-2.6*length)))),t+length);
@@ -1117,7 +1138,7 @@ function chamber(ctx:BaseAudioContext,dest:AudioNode,wind:boolean):VoiceFn{
       air.loop=true;band.type='bandpass';band.frequency.value=Math.min(3500,f*4);
       band.Q.value=1.6;
       trim.gain.setValueAtTime(joined ? .15 : .31,t);
-      trim.gain.setTargetAtTime(.052 + v * .00024,t+.028,.048);
+      trim.gain.setTargetAtTime(.05 + v * .00024 + breath * .06,t+.028,.048);
       if (length > .32) trim.gain.setTargetAtTime(.12, t + length * .85, .075);
       air.connect(band);band.connect(trim);trim.connect(env);
       air.start(t, (p * .137 + v * .019) % 1.8);air.stop(stop);nodes.push(air,band,trim);
@@ -1127,7 +1148,7 @@ function chamber(ctx:BaseAudioContext,dest:AudioNode,wind:boolean):VoiceFn{
         lfo.frequency.linearRampToValueAtTime(5.3 + p / 230, t + length);
         mod=ctx.createGain();
         mod.gain.setValueAtTime(0,t);
-        mod.gain.setTargetAtTime(9,t+.155,.147);
+        mod.gain.setTargetAtTime(6 + 4 * breath,t + (joined ? .07 : .155),.147);
         lfo.connect(mod);lfo.start(t);lfo.stop(stop);
         nodes.push(mod,lfo);
       }
@@ -1136,7 +1157,7 @@ function chamber(ctx:BaseAudioContext,dest:AudioNode,wind:boolean):VoiceFn{
       if(f*ratio>=.47*ctx.sampleRate)continue;
       const osc=ctx.createOscillator(),part=ctx.createGain();
       osc.frequency.value=f*ratio;
-      osc.detune.setValueAtTime(wind?-12:4,t);
+      osc.detune.setValueAtTime(wind ? inflection : 4,t);
       osc.detune.linearRampToValueAtTime(0,t+attack+.01);
       mod?.connect(osc.detune);
       part.gain.setValueAtTime(gain,t);
@@ -1144,7 +1165,7 @@ function chamber(ctx:BaseAudioContext,dest:AudioNode,wind:boolean):VoiceFn{
         part.gain.setValueAtTime(gain * (.65 + v / 225), t);
         part.gain.linearRampToValueAtTime(gain * .57, t + length);
       }
-      if(!wind&&ratio>1)part.gain.setTargetAtTime(.0001,t+.013,.31/ratio);
+      if(!wind&&ratio>1)part.gain.setTargetAtTime(.0001,t+.013,(.21 + .19 * v / 127) / ratio);
       osc.connect(part);part.connect(env);
       osc.start(t);osc.stop(stop);nodes.push(osc,part);
     }
@@ -1251,7 +1272,7 @@ export const INSTRUMENT_BUILDERS: Record<string, (ctx: BaseAudioContext, destina
   },
   'perc-kit': (ctx, dest) => {
     const bank = new VoiceBank(12);
-    const voice: VoiceFn = (t, p, v, d, a) => buildPercKit(ctx, dest, bank)(t, p, v, d, a);
+    const voice: VoiceFn = buildPercKit(ctx, dest, bank);
     voice.dispose = () => bank.dispose();
     return voice;
   },

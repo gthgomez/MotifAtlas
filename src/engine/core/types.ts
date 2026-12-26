@@ -202,7 +202,12 @@ export interface GenerationMeta {
   generatedAt: string;
 }
 
+export interface BarRange { first: number; last: number }
+export interface PassageLock extends BarRange { trackId?: string }
+
 export interface Composition {
+  /** Edits belong to this score. Whole-score generation creates a separate take. */
+  workshop?: { locks: PassageLock[]; decisions: string[] };
   id: string;
   title: string;
   meta: GenerationMeta;

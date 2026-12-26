@@ -1,6 +1,7 @@
 import { ticksPerBar } from '../core/time';
 import type { LoopInfo, SectionKind, TimeSignature } from '../core/types';
 import type { GenContext, PlannedSection } from './context';
+import { JOURNEY, journeyLengths } from './journey';
 import {battleMotion} from './battle';
 
 /**
@@ -23,6 +24,8 @@ export const FORMS: FormDef[] = [
   { id: 'Intro-A-B-A2', label: 'Intro–A–B–A′', kinds: ['intro', 'A', 'B', 'A2'], weights: [0.5, 1, 1, 1] },
   { id: 'A-B-C-B', label: 'A–B–C–B', kinds: ['A', 'B', 'C', 'B'], weights: [1, 1, 1, 1] },
   { id: CONCERT, label: 'Concert · 8 sections', kinds: ['intro', 'A', 'A2', 'B', 'C', 'B', 'A', 'outro'],
+    weights: [1, 1, 1, 1, 1, 1, 1, 1] },
+  { id: JOURNEY, label: 'Journey · evolving themes', kinds: ['intro', 'A', 'A2', 'B', 'C', 'B', 'A', 'outro'],
     weights: [1, 1, 1, 1, 1, 1, 1, 1] },
 ];
 
@@ -68,7 +71,7 @@ export interface StructurePlan {
   totalTicks: number;
 }
 
-export function planStructure(ctx: GenContext, formId: string, totalBars: number, meter: TimeSignature): StructurePlan {
+export function planStructure(ctx: GenContext, formId: string, totalBars: number, meter: TimeSignature, planSeed = 0): StructurePlan {
   const form = FORMS.find((f) => f.id === formId) ?? FORMS[0]!;
   const tpBar = ticksPerBar(meter);
 
@@ -79,7 +82,7 @@ export function planStructure(ctx: GenContext, formId: string, totalBars: number
   const weights = form.weights;
   const totalWeight = weights.reduce((a, b) => a + b, 0);
   const raw = weights.map((w) => (totalBars * w) / totalWeight);
-  const counts = raw.map((r) => Math.max(2, roundEven(r)));
+  const counts = formId === JOURNEY ? journeyLengths(totalBars, planSeed) : raw.map((r) => Math.max(2, roundEven(r)));
   let drift = totalBars - counts.reduce((a, b) => a + b, 0);
   // Absorb drift on the largest section(s), keeping even counts.
   let idx = counts.indexOf(Math.max(...counts));

@@ -1,0 +1,29 @@
+.workshop-content, .workshop-results { display: grid; gap: 15px; min-width: 0; margin-top: 14px; }
+.workshop-content p { margin: 0; line-height: 1.6; color: var(--muted); }
+.workshop-fields, .workshop-actions, .workshop-map, .workshop-curve {
+  display: grid; gap: 10px; align-items: end;
+  grid-template-columns: repeat(auto-fit, minmax(min(134px, 100%), 1fr));
+}
+.workshop-map { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 8px; align-items: stretch; }
+@media(max-width: 1090px) {
+  .workshop-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.workshop-map button { display: grid; overflow-wrap: anywhere; gap: 4px; text-align: left; justify-items: start; padding: 12px; white-space: normal; }
+.workshop-map span, .workshop-take small, .workshop-strip span { font-size: .82rem; color: var(--muted); display: block; }
+.workshop button[aria-pressed=true] { color: var(--ink); border-color: var(--accent); background: var(--tint); }
+.workshop-fields input, .workshop-fields select, .workshop-actions select { min-width: 0; width: 100%; }
+.workshop-curve svg { width: 100%; max-height: 84px; color: var(--accent); background: var(--sub); border-radius: 9px; }
+.workshop-prompt, .workshop-results { padding: 15px; border-radius: 12px; background: var(--sub); }
+.workshop-prompt p { margin-top: 6px; }
+.workshop-strip .row { margin-top: 8px; }
+.workshop-advice, .workshop-take { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.workshop-advice { margin-top: 10px; }
+.workshop-advice span, .workshop-take div { flex: 1 1 160px; }
+.workshop-take strong { color: var(--accent); }
+.workshop-lane { display: grid; grid-template-columns: 110px 1fr; width: 100%; margin-block: 6px; text-align: left; }
+.workshop-lane span { display: flex; gap: 1px; height: 14px; }
+.workshop-lane i { flex: 1; background: var(--edge); }
+.workshop-lane i.on { background: var(--accent); }
+.workshop summary { cursor: pointer; }
+.workshop .slider input { min-height: 26px; }
+.workshop details { min-width: 0; }

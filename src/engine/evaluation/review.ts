@@ -95,7 +95,7 @@ export function reviewScore(score: Composition) {
     }
   }
   if (score.meta.settings.arc === 'surge' && high && (sections[returnIndex(score)]?.activity ?? high) < high * 0.8) {
-    tips.push('The return is lighter than the peak. Try restoring bass or an answering part.');
+    tips.push('The return is lighter than the peak. Does the contrast carry the theme, or would a stronger answer help?');
   }
   if (lead && ['victory', 'defeat'].includes(score.meta.resolved.sceneId)) {
     const last = lead.events.reduce<null | { start: number; pitch: number }>(

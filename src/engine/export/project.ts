@@ -102,12 +102,14 @@ export function validateProjectFile(data: unknown): { valid: boolean; issues: st
   const c = obj.composition;
   if (!record(c) || !record(c.meta) || !record(c.meta.resolved) || !record(c.meta.settings)) return fail('composition metadata missing');
   const r = c.meta.resolved;
+  const journey = r.form === 'journey';
+  const maxBars = journey ? 96 : 64;
   const forms = FORMS.map(f => f.id);
   if (!forms.includes(r.form)) return fail('unsupported form');
   if (!STYLE_IDS.includes(r.styleId) || !MOOD_IDS.includes(r.moodId) || !SCENE_IDS.includes(r.sceneId)) return fail('unknown style, mood or scene');
   if (!record(r.key) || !integer(r.key.rootPc, 0, 11) || !supported(SCALES, r.key.mode)) return fail('invalid key');
   if (!record(r.timeSignature) || ![3, 4].includes(r.timeSignature.beats) || r.timeSignature.beatUnit !== 4) return fail('unsupported meter');
-  if (!real(r.tempo, 40, 260) || c.ppq !== PPQ || r.ppq !== PPQ || !integer(c.totalTicks, 1, c.ppq * 4 * 64)) return fail('invalid timing (schema v1 requires 480 PPQ)');
+  if (!real(r.tempo, 40, 260) || c.ppq !== PPQ || r.ppq !== PPQ || !integer(c.totalTicks, 1, c.ppq * r.timeSignature.beats * maxBars)) return fail('invalid timing (schema v1 requires 480 PPQ)');
   if (typeof c.id !== 'string' || typeof c.title !== 'string' || !real(c.durationSec, 0.01, 1000)) return fail('invalid identity or duration');
   if (Math.abs(c.durationSec - c.totalTicks * 60 / (r.tempo * c.ppq)) > .01) return fail('duration disagrees with tempo and ticks');
   const text = (v:unknown,limit=200) => typeof v==='string' && v.trim().length>0 && v.length<=limit;
@@ -124,7 +126,7 @@ export function validateProjectFile(data: unknown): { valid: boolean; issues: st
   if((settings.variationOf!==undefined&&!identity(settings.variationOf)) ||
      (settings.variationStrength!==undefined&&!real(settings.variationStrength,0,1)))return fail('invalid variation source');
   if (settings.tempo !== undefined && !real(settings.tempo, 40, 260)) return fail('invalid generation tempo');
-  if (!integer(settings.bars, 8, 64) || (settings.form !== undefined && settings.form !== 'random' && !forms.includes(settings.form))) return fail('invalid generation structure');
+  if (!integer(settings.bars, 8, maxBars) || (settings.form !== undefined && settings.form !== 'random' && !forms.includes(settings.form))) return fail('invalid generation structure');
   if (settings.timeSignature!==undefined && (!record(settings.timeSignature) || ![3, 4].includes(settings.timeSignature.beats) || settings.timeSignature.beatUnit !== 4)) return fail('invalid generation meter');
   if (settings.drumRolls!==undefined&&typeof settings.drumRolls!=='boolean')return fail('invalid drum roll setting');
   if (settings.expressive !== undefined && typeof settings.expressive !== 'boolean') return fail('invalid phrasing setting');
@@ -163,14 +165,26 @@ export function validateProjectFile(data: unknown): { valid: boolean; issues: st
   if((c.loop.endTick-c.loop.startTick)*60/(r.tempo*c.ppq)<.25 ||
      [c.loop.introEndTick,c.loop.outroStartTick].some(n=>n!==undefined&&!integer(n,0,c.totalTicks)))return fail('invalid loop markers');
   if (!Array.isArray(c.sections) || !c.sections.length || c.sections.length > 64) return fail('missing sections');
-  for (const s of c.sections) if (!record(s) || typeof s.id !== 'string' || !['intro', 'A', 'A2', 'B', 'C', 'outro'].includes(s.kind) || typeof s.label !== 'string' || !integer(s.startBar, 0, 63) || !integer(s.barCount, 1, 64) || !real(s.intensity, 0, 1)) return fail('invalid section');
+  for (const s of c.sections) if (!record(s) || typeof s.id !== 'string' || !['intro', 'A', 'A2', 'B', 'C', 'outro'].includes(s.kind) || typeof s.label !== 'string' || !integer(s.startBar, 0, maxBars - 1) || !integer(s.barCount, 1, maxBars) || !real(s.intensity, 0, 1)) return fail('invalid section');
   if(new Set(c.sections.map((s:any)=>s.id)).size!==c.sections.length ||
      c.sections.reduce((total:number,s:any)=>total+s.barCount,0)*r.timeSignature.beats*c.ppq!==c.totalTicks)return fail('invalid section grid');
-  if (r.form === CONCERT) {
+  if (c.workshop !== undefined) {
+    const w = c.workshop;
+    const bars = c.totalTicks / (c.ppq * r.timeSignature.beats);
+    if (!record(w) || !Array.isArray(w.locks) || w.locks.length > 64 ||
+        w.locks.some((l: any) => !record(l) || !integer(l.first, 1, bars) || !integer(l.last, l.first, bars) ||
+          (l.trackId !== undefined && !ids.has(l.trackId))) ||
+        !Array.isArray(w.decisions) || w.decisions.length > 100 || w.decisions.some((d: unknown) => !text(d, 256)))
+      return fail('invalid passage locks or history');
+  }
+  if (r.form === CONCERT || journey) {
     const length = c.totalTicks / (r.timeSignature.beats * c.ppq);
-    const kinds = FORMS.find(f => f.id === CONCERT)!.kinds;
-    if (!integer(length, 32, 64) || length % 4 || c.sections.length !== kinds.length ||
-      kinds.some((kind, i) => c.sections[i].kind !== kind)) return fail('invalid Concert structure');
+    const kinds = FORMS.find(f => f.id === r.form)!.kinds;
+    if (journey && (settings.form !== r.form || settings.bars < 32 ||
+        length !== Math.round(settings.bars / 4) * 4 || !integer(r.seeds.journey, 0, 4294967295) ||
+        c.sections.some((s: any) => s.barCount < 4))) return fail('invalid Journey structure');
+    if (!integer(length, 32, maxBars) || length % 4 || c.sections.length !== kinds.length ||
+      kinds.some((kind, i) => c.sections[i].kind !== kind)) return fail('invalid long-form structure');
   }
   if (!Array.isArray(c.harmony) || !c.harmony.length || c.harmony.length > 1024) return fail('missing harmony');
   for (const h of c.harmony) {
