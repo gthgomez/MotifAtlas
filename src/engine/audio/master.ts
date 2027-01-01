@@ -1,3 +1,4 @@
+import truepeak from '@audio/loudness-truepeak';
 import type { Track } from '../core/types';
 import { checkAudio } from '../export/wav';
 
@@ -57,7 +58,14 @@ export function master(stems: Float32Array[], tracks: Track[], rate: number) {
     left[i]! *= scale;
     right[i]! *= scale;
   }
-  return { left, right, gains: gains.map(g => g * trim) };
+  // Reserve reconstruction and codec headroom without changing stereo balance.
+  const tp = power > 0 ? truepeak([left,right], { fs:rate }) : null;
+  const headroom = tp !== null && Number.isFinite(tp) ? Math.min(1, 10 ** ((-2 - tp) / 20)) : 1;
+  if (headroom < 1) for (let i=0; i<frames; i++) {
+    left[i]! *= headroom;
+    right[i]! *= headroom;
+  }
+  return { left, right, gains: gains.map(g => g * trim * headroom) };
 }
 
 // Two-pole Butterworth power estimates. The crossover has a gradual slope.

@@ -1,3 +1,4 @@
+import truepeak from '@audio/loudness-truepeak';
 import { it, expect } from 'vitest';
 import type { Track } from '../../src/engine/core/types';
 import { master, profile } from '../../src/engine/audio/master';
@@ -19,7 +20,8 @@ it('limits transients with both channels linked', () => {
   const x = tone(250);
   x[4] = 1000;
   const {left,right} = master([x],[track(.6)],rate);
-  expect(right[4]).toBeCloseTo(.92);
+  expect(right[4]).toBeGreaterThan(.5);
+  expect(truepeak([left,right],{fs:rate})).toBeCloseTo(-2,2);
   expect(right[4]).toBeCloseTo(left[4]!*2);
 });
 it('discriminates low vs high energy, mono vs opposed and sample peak vs RMS', () => {
