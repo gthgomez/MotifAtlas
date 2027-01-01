@@ -171,6 +171,9 @@ export function Workshop({score,sound,active,playing,volume,pause,seek,commit}: 
           min={.1} max={2} on={n=>{const next=curve.slice() as typeof curve;next[i]=n;setCurve(next);}}/>)}
       </div>}
       <p>{!valid || last-first>=16 ? 'Choose 1–16 bars within the score to compare.' :
+        idea==='space' ? 'Soften backing notes in proportion to their overlap with audible leads and responses.' :
+        idea==='fill' ? 'Choose a kit with a non-cymbal hit in the last beat. Compare two, three or four rising strokes.' :
+        idea==='phrasing' ? 'Move the strongest accent earlier or later in each bar. Lead and counter parts keep their pitches and attack times.' :
         idea==='chord' ? 'Choose all eligible parts. Replace harmony across the selected bars, keeping both melodies and held notes.' :
         'Hear the original and up to three variations. Muted parts and notes crossing the selection stay intact.'}</p>
       {comparison && <div className="workshop-results">

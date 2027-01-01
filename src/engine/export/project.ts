@@ -144,6 +144,7 @@ export function validateProjectFile(data: unknown): { valid: boolean; issues: st
   for (const t of c.tracks) {
     if (!record(t) || !identity(t.id) || ids.has(t.id) || !text(t.name,100) || !roles.includes(t.role) || !roles.includes(t.layerId)) return fail('invalid track identity or role');
     ids.add(t.id);
+    if (t.sampleProgram !== undefined && !integer(t.sampleProgram,0,127)) return fail("invalid sample program");
     if (!supported(INSTRUMENTS, t.instrumentId) || !integer(t.channel, 0, 15) || !real(t.volume, 0, 1) || !real(t.pan, -1, 1) || !Array.isArray(t.events)) return fail('invalid instrument or mixer');
     noteCount += t.events.length;
     if (noteCount > 100000) return fail('too many notes');

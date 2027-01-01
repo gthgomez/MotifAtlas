@@ -4,6 +4,19 @@ Compose a soundtrack, design a family of effects and test how a game moves betwe
 
 ![The Motif Atlas studio with a five-part exploration score and individual track controls](docs/studio.png)
 
+## Performance studio in 2.1
+
+1. Generate a cue, or generate once to reveal **Import score** and open an individual native JSON file. The existing transport still uses its built-in synthesizer.
+2. In **Performance studio**, choose a local General MIDI SF2 bank. Select a rate, then **Render engage**. A worker renders the full score locally. Cancel stops the worker. Edit the score or mix to clear the cached takes.
+3. Compare **Explore**, **Engage** and **Critical**. Each starts from the same score and preserves the timeline. Explore thins the backing, Engage shapes each instrument's gates and velocities, and Critical adds answering strokes to eligible bass and harmony notes. Compare prepared takes at the current time. Switching files can briefly interrupt playback. For game playback, preload all three matching WAVs, start them on the same audio clock and crossfade their gains.
+4. Monitor the individual peak meters and pan positions. The master balances each active part using its 82nd percentile active 10 ms RMS, applies the score faders and pan, targets −15 dBFS stereo RMS with bounded gain, then uses a linked soft ceiling. Inspect exported true peaks separately before release.
+5. Select a short local listening reference. WAV and MP3 are recommended. Video audio depends on browser codec support. Audio stays in memory. The comparison reports sample peak, RMS, crest factor, the 90th–10th percentile spread of active 400 ms windows, stereo side energy and approximate frequency-band shares. RMS matching turns down the louder monitor and leaves exports unchanged. These describe the mix and cannot measure artistic quality.
+6. Export the performance panel's WAV or Ogg for the mastered signal. WAV includes loop points. MIDI and phase JSON capture edited notes, not the bank or mastering. Keep the original project for repeatable rendering. Applying a performance to an exported phase again will shape its notes again.
+
+**Supported subset.** Supply your own authorized 16-bit PCM SF2, up to 128 MiB. One matching mono layer per note, bank 0 melodic programs and bank 128 kit 0. The sampler implements range selection, tuning, gain and sample loops with Atlas envelopes. It omits SF3, stereo linking, modulators and full SF2 filter emulation. Missing patches produce a warning. The 88 million channel-frame working limit may require a lower render rate for long cues. An optional zero-based track field `sampleProgram` (0–127) overrides the melodic GM mapping for the performance and MIDI. Changing the assigned instrument resets that override in the mix.
+
+**Composition workshop.** Use Make room for the melody to soften overlapping accompaniment, Build a drum fill for rising strokes on the final beat, or Shape a lead phrase to vary the accent position. Audition the original and alternatives before keeping one. Muted tracks and locked passages stay protected.
+
 ## Run the studio
 
 Use Node.js 24.22.0 and npm 11 for the tested toolchain. From the project directory run

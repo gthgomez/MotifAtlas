@@ -9,6 +9,7 @@ import { artisticReview } from '../evaluation/artistry';
 import { answerPitch } from './journey';
 
 export const revisionIdeas = {
+  space:'Make room for the melody', fill:'Build a drum fill', phrasing:'Shape a lead phrase',
   surprise:'Surprise me', develop:'Develop the melody', hesitate:'Leave room to breathe',
   accompaniment:'Vary the accompaniment', dialogue:'Answer in another voice',
   thin:'Make space before the peak', ending:'Write a new ending',
@@ -55,6 +56,9 @@ const velocity = (v: number) => Math.max(1, Math.min(127, Math.round(v)));
 const voice = (t: Track) => t.role === 'lead' || t.role === 'counter';
 function selected(idea: RevisionIdea, t: Track) {
   switch (idea) {
+    case 'space': return ['pad','harmony','atmos'].includes(t.role);
+    case 'fill': return t.role === 'percussion' && t.instrumentId !== 'timpani';
+    case 'phrasing': return voice(t);
     case 'develop': case 'hesitate': case 'ending': return t.role === 'lead';
     case 'dialogue': return t.role === 'counter';
     case 'accompaniment': case 'thin': return !voice(t);
@@ -113,6 +117,17 @@ export function revisePassage(c: Composition, change: Revision, take = 0): Compo
     detail = ' · ' + chordLabel(chord.rootPc,chord.quality);
   }
   const lead = c.tracks.find(t => t.role === 'lead');
+  // Build the union of audible phrases once, including held notes entering the range.
+  const phrases: Array<{start:number,end:number}> = [];
+  if (idea === 'space') {
+    const lines = c.tracks.filter(t => voice(t) && t.volume > 0)
+      .flatMap(t => t.events).sort((a,b) => a.start-b.start);
+    for (const e of lines) {
+      const last = phrases[phrases.length-1];
+      if (last && e.start <= last.end) last.end = Math.max(last.end,e.start+e.duration);
+      else phrases.push({start:e.start,end:e.start+e.duration});
+    }
+  }
   if (idea === 'dialogue' && !lead) return c;
   for (const t of result.tracks) {
     if (t.volume === 0 || !selected(idea,t) || (trackId !== undefined && trackId !== t.id)) continue;
@@ -131,6 +146,57 @@ export function revisePassage(c: Composition, change: Revision, take = 0): Compo
         const p = position*2-half;
         e.velocity = velocity(e.velocity * (curve![half]!*(1-p)+curve![half+1]!*p));
       }
+      continue;
+    }
+    if (idea === 'space') {
+      let i = 0;
+      for (const e of available) {
+        while (i < phrases.length && phrases[i]!.end <= e.start) i++;
+        let overlap = 0;
+        for (let j=i; j<phrases.length && phrases[j]!.start<e.start+e.duration; j++) {
+          const p = phrases[j]!;
+          overlap += Math.min(e.start+e.duration,p.end)-Math.max(e.start,p.start);
+        }
+        e.velocity = velocity(e.velocity * (1 - [.18,.32,.46][take]! * overlap/e.duration));
+      }
+      continue;
+    }
+    if (idea === 'phrasing') {
+      // Keep attack times and chord members together. Only shorten, never extend a gate.
+      for (const e of available) {
+        const phase = (e.start % bar)/bar;
+        const crest = [.25,.5,.75][take]!;
+        const strength = phase <= crest ? phase/crest : (1-phase)/(1-crest);
+        e.velocity = velocity(e.velocity*(.8+.34*strength));
+        e.articulation = strength >= .8 ? 'accent' : phase > crest ? 'tenuto' : 'normal';
+        if (phase > crest) e.duration = Math.max(1,Math.round(e.duration*(.97-.29*(1-strength))));
+      }
+      continue;
+    }
+    if (idea === 'fill') {
+      // Split the last beat's longest non-cymbal hit in place. Preserve kit mappings.
+      const hit = available.filter(e => e.start >= to-q && e.duration >= 3 &&
+        ![42,44,46,49,51,52,53,55,57,59].includes(e.pitch))
+        .sort((a,b) => b.duration-a.duration)[0];
+      if (!hit) continue;
+      const count = Math.min(take+2,hit.duration);
+      const end = Math.min(to,hit.start+Math.max(hit.duration,q/2),
+        available.find(e=>e.pitch===hit.pitch && e.start>hit.start)?.start ?? to);
+      if (end-hit.start < count || protectedAt(t.id,hit.start,end) ||
+        t.events.some(e=>e!==hit && e.pitch===hit.pitch && e.start<end && e.start+e.duration>hit.start)) continue;
+      const ids = new Set(t.events.map(e=>e.id));
+      const hits = Array.from({length:count},(_,i)=>{
+        const tick = (n:number) => hit.start+Math.floor(n*(end-hit.start)/count);
+        let id = hit.id;
+        if (i) {
+          let suffix = 0;
+          do { id = 'roll-'+tick(i)+'-'+suffix++; } while (ids.has(id));
+          ids.add(id);
+        }
+        return {...hit,id,start:tick(i),duration:tick(i+1)-tick(i),
+          velocity:velocity(hit.velocity*(.62+.52*i/(count-1)))};
+      });
+      t.events.splice(t.events.indexOf(hit),1,...hits);
       continue;
     }
     const held = t.events.filter(e => !inside(t.id,e));

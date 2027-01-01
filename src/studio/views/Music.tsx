@@ -44,6 +44,7 @@ import { initMix, PianoRoll, type Mix } from '../PianoRoll';
 import { Direction } from './Direction';
 import { GameTheme } from './GameTheme';
 import { Workshop } from './Workshop';
+import { Performance } from './Performance';
 import { Landscape } from './Landscape';
 
 type Take = {
@@ -377,6 +378,9 @@ export function Music({ active, initial }: { active: boolean; initial?: Draft })
               </li>)}</ul>
             : <p>No sustained audio issues flagged.</p>)}
         </details>
+        <Performance score={sound} active={active} playing={playing} volume={volume} pause={()=>{
+          if(player.state==="playing"){player.pause();setPlaying(false);setTick(player.positionTick)}
+        }}/>
         <Workshop key={'workshop-' + key} score={score} sound={sound} active={active} playing={playing} volume={volume}
           seek={seekFlag} pause={() => {
             if (player.state === 'playing') { player.pause(); setPlaying(false); setTick(player.positionTick); }

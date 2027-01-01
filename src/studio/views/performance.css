@@ -1,0 +1,9 @@
+.performance summary{cursor:pointer;font-weight:650}
+.performance .performance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px;margin:14px 0}
+.performance label{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.performance :is(meter,input,select,audio,table){width:100%;max-width:100%;min-width:0}
+.performance audio{margin:12px 0}
+.performance p{overflow-wrap:anywhere}
+.performance td,.performance th{text-align:right;padding:5px}
+.performance :is(td,th):first-child{text-align:left}
+.performance [aria-pressed=true]{outline:2px solid currentColor}
