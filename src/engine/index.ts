@@ -174,3 +174,8 @@ export { generateSamples, runGenerationMatrix, SAMPLE_MATRIX, type MatrixEntry, 
 export { MusicPlayer } from './player';
 
 export { AdaptiveSession } from './adaptive/session';
+
+export { parseSoundFont, sampleVoice, type SoundFontBank, type SampleVoice } from './audio/sampler';
+export { renderSession, programFor, type SessionMix, type BattlePhase } from './audio/session';
+export { performBattle } from './composition/performance';
+export { master, profile } from './audio/master';

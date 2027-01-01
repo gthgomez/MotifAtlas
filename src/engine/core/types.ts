@@ -7,7 +7,7 @@
  */
 
 export const PPQ = 480;
-export const ENGINE_VERSION = '2.0.0';
+export const ENGINE_VERSION = '2.1.0';
 export const PROJECT_SCHEMA_VERSION = 1;
 
 /** MIDI pitch 0..127. */
@@ -50,6 +50,8 @@ export type LayerId =
   | 'atmos';
 
 export interface Track {
+  /** Optional zero-based GM preset for sampled playback and MIDI. */
+  sampleProgram?: number;
   id: string;
   name: string;
   role: TrackRole;

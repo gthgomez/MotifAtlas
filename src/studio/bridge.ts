@@ -113,7 +113,9 @@ export function snapshotMix(comp: Composition, paletteId: string, mix: Record<st
     tracks: comp.tracks.map(t => {
       const m = mix[t.id];
       const off = layers[t.layerId] === false || m?.muted || (solo && !m?.solo);
-      return { ...t, instrumentId: m?.instrumentId ?? (t.instrumentId === 'timpani' ? 'timpani' : palette?.mapping[t.role] ?? t.instrumentId), volume: off ? 0 : m?.volume ?? t.volume };
+      const instrumentId = m?.instrumentId ?? (t.instrumentId === 'timpani' ? 'timpani' : palette?.mapping[t.role] ?? t.instrumentId);
+      return { ...t, instrumentId, sampleProgram: instrumentId === t.instrumentId ? t.sampleProgram : undefined,
+        volume: off ? 0 : m?.volume ?? t.volume };
     }),
   };
 }

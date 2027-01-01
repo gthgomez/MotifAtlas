@@ -1,6 +1,6 @@
 {
   "name": "motif-atlas",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Local studio for game music, procedural effects and adaptive audio packs",
   "type": "module",

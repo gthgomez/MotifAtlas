@@ -10,7 +10,7 @@ import { getInstrument, PERCUSSION_DRUM_IDS } from '../profiles/instruments';
  */
 
 /** GM-like program map for our synthesized instruments. */
-const INSTRUMENT_PROGRAMS: Record<string, number> = {
+export const INSTRUMENT_PROGRAMS: Record<string, number> = {
   'wood-flute': 73,
   'felt-harp': 46,
   'march-horns': 61,
@@ -129,7 +129,7 @@ function buildTrackData(track: Track, { channel, port }: { channel: number; port
   ];
   if (port) events.push({ tick: 0, bytes: [0xff, 0x21, 1, port], order: -3 });
   if (!isPerc)
-    events.push({ tick: 0, bytes: [0xc0 | channel, INSTRUMENT_PROGRAMS[track.instrumentId] ?? 0], order: -2 });
+    events.push({ tick: 0, bytes: [0xc0 | channel, track.sampleProgram ?? INSTRUMENT_PROGRAMS[track.instrumentId] ?? 0], order: -2 });
   for (const ev of track.events) {
     const pitch = isPerc ? percPitch(ev.pitch) : ev.pitch;
     events.push({ tick: ev.start, bytes: [0x90 | channel, pitch, ev.velocity], order: 1 });
